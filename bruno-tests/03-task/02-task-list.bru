@@ -1,0 +1,36 @@
+meta {
+  name: 任务列表
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/task/list
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{teacherToken}}
+}
+
+body:json {
+  {
+    "pageNum": 1,
+    "pageSize": 10
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.code: eq 0
+  res.body.totalNum: gt 0
+}
+
+tests {
+  test("任务列表分页正常", function() {
+    expect(res.body.code).to.equal(0);
+    expect(res.body.data).to.be.an("array");
+    expect(res.body.totalNum).to.be.at.least(1);
+  });
+}

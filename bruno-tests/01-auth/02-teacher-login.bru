@@ -1,0 +1,37 @@
+meta {
+  name: 老师登录
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/auth/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "username": "teacher01",
+    "password": "12345678"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.code: eq 0
+  res.body.data.user.role: eq teacher
+}
+
+script:post-response {
+  if (res.body.code === 0) {
+    bru.setEnvVar("teacherToken", res.body.data.token);
+  }
+}
+
+tests {
+  test("老师登录成功", function() {
+    expect(res.body.code).to.equal(0);
+    expect(res.body.data.user.role).to.equal("teacher");
+  });
+}

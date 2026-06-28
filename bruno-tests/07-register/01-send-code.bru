@@ -1,0 +1,44 @@
+meta {
+  name: 发送注册验证码
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/auth/sendCode
+  body: json
+  auth: none
+}
+
+script:pre-request {
+  // 动态生成手机号尾号，避免唯一性/限流冲突
+  const t = Date.now().toString();
+  const phone = "139" + t.slice(-8);
+  bru.setEnvVar("regPhone", phone);
+  bru.setEnvVar("regUser", "bruno_" + t.slice(-6));
+}
+
+body:json {
+  {
+    "target": "{{regPhone}}",
+    "scene": "register"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.code: eq 0
+}
+
+script:post-response {
+  if (res.body.code === 0 && res.body.data.dev_code) {
+    bru.setEnvVar("regCode", res.body.data.dev_code);
+  }
+}
+
+tests {
+  test("验证码发送成功并返回dev_code", function() {
+    expect(res.body.code).to.equal(0);
+    expect(res.body.data.dev_code).to.be.a("string");
+  });
+}

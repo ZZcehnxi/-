@@ -1,0 +1,35 @@
+meta {
+  name: 修改任务
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/task/update
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{teacherToken}}
+}
+
+body:json {
+  {
+    "id": {{taskId}},
+    "title": "Bruno任务-已改",
+    "checkin_code": "8888"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.code: eq 0
+}
+
+tests {
+  test("修改任务成功", function() {
+    expect(res.body.code).to.equal(0);
+    expect(res.body.data.title).to.equal("Bruno任务-已改");
+  });
+}

@@ -1,0 +1,57 @@
+meta {
+  name: 创建签到任务-未来时间
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/task/add
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{teacherToken}}
+}
+
+script:pre-request {
+  // 动态生成未来时间，避免"开始早于当前"
+  function fmt(d) {
+    const p = (n) => String(n).padStart(2, "0");
+    return d.getFullYear() + "-" + p(d.getMonth()+1) + "-" + p(d.getDate())
+      + " " + p(d.getHours()) + ":" + p(d.getMinutes()) + ":00";
+  }
+  const now = new Date();
+  bru.setVar("futureStart", fmt(new Date(now.getTime() + 3600000)));   // +1h
+  bru.setVar("futureEnd", fmt(new Date(now.getTime() + 7200000)));     // +2h
+}
+
+body:json {
+  {
+    "title": "Bruno签到任务",
+    "course_name": "接口测试课",
+    "type": "single",
+    "checkin_code": "9999",
+    "start_time": "{{futureStart}}",
+    "end_time": "{{futureEnd}}"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.code: eq 0
+  res.body.data.id: isDefined
+}
+
+script:post-response {
+  if (res.body.code === 0) {
+    bru.setEnvVar("taskId", res.body.data.id);
+  }
+}
+
+tests {
+  test("创建任务成功", function() {
+    expect(res.body.code).to.equal(0);
+    expect(res.body.data.title).to.equal("Bruno签到任务");
+  });
+}

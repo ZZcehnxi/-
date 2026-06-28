@@ -1,0 +1,33 @@
+meta {
+  name: 老师审批列表
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/leave/teacherList
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{teacherToken}}
+}
+
+body:json {
+  {
+    "page": 1,
+    "page_size": 10
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.code: eq 0
+}
+
+tests {
+  test("老师审批列表返回成功", function() {
+    expect(res.body.code).to.equal(0);
+  });
+}

@@ -1,0 +1,52 @@
+meta {
+  name: 提交请假
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/leave/submit
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{studentToken}}
+}
+
+script:pre-request {
+  // 使用当前时间+30天作为开始，确保唯一
+  const now = new Date();
+  const p = (n) => String(n).padStart(2, "0");
+  const fmt = (d) => d.getFullYear() + "-" + p(d.getMonth()+1) + "-" + p(d.getDate()) + " 10:00:00";
+  const start = new Date(now.getTime() + 86400000 * 30);
+  const end = new Date(now.getTime() + 86400000 * 31);
+  bru.setVar("leaveStart", fmt(start));
+  bru.setVar("leaveEnd", fmt(end));
+}
+
+body:json {
+  {
+    "classroom_id": 2,
+    "start_time": "{{leaveStart}}",
+    "end_time": "{{leaveEnd}}",
+    "reason": "Bruno测试请假"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.code: eq 0
+}
+
+script:post-response {
+  if (res.body.code === 0 && res.body.data && res.body.data.id) {
+    bru.setEnvVar("leaveId", res.body.data.id);
+  }
+}
+
+tests {
+  test("提交请假成功", function() {
+    expect(res.body.code).to.equal(0);
+  });
+}

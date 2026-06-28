@@ -1,0 +1,33 @@
+meta {
+  name: 修改密码-原密码错误
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/profile/changePassword
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{studentToken}}
+}
+
+body:json {
+  {
+    "old_password": "wrong_password",
+    "new_password": "new123456"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.code: neq 0
+}
+
+tests {
+  test("原密码错误被拒绝", function() {
+    expect(res.body.code).to.not.equal(0);
+  });
+}

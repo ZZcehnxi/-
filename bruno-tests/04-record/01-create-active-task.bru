@@ -1,0 +1,57 @@
+meta {
+  name: 创建进行中任务
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/task/add
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{teacherToken}}
+}
+
+script:pre-request {
+  function fmt(d) {
+    const p = (n) => String(n).padStart(2, "0");
+    return d.getFullYear() + "-" + p(d.getMonth()+1) + "-" + p(d.getDate())
+      + " " + p(d.getHours()) + ":" + p(d.getMinutes()) + ":00";
+  }
+  const now = new Date();
+  // 开始=当前分钟整点（>= now.replace(second=0)），结束+2h，立即生效
+  bru.setVar("nowStart", fmt(new Date(now.getTime() - now.getSeconds()*1000)));
+  bru.setVar("nowEnd", fmt(new Date(now.getTime() + 7200000)));
+}
+
+body:json {
+  {
+    "title": "Bruno现场签到",
+    "course_name": "实时签到课",
+    "checkin_code": "6688",
+    "start_time": "{{nowStart}}",
+    "end_time": "{{nowEnd}}"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.code: eq 0
+  res.body.data.status: eq active
+}
+
+script:post-response {
+  if (res.body.code === 0) {
+    bru.setEnvVar("activeTaskId", res.body.data.id);
+    bru.setEnvVar("activeCode", "6688");
+  }
+}
+
+tests {
+  test("任务立即进入进行中状态", function() {
+    expect(res.body.code).to.equal(0);
+    expect(res.body.data.status).to.equal("active");
+  });
+}

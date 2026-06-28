@@ -1,0 +1,46 @@
+meta {
+  name: MVP-开始早于当前应拒绝
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/task/add
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{teacherToken}}
+}
+
+script:pre-request {
+  function fmt(d) {
+    const p = (n) => String(n).padStart(2, "0");
+    return d.getFullYear() + "-" + p(d.getMonth()+1) + "-" + p(d.getDate())
+      + " " + p(d.getHours()) + ":" + p(d.getMinutes()) + ":00";
+  }
+  const now = new Date();
+  bru.setVar("past", fmt(new Date(now.getTime() - 7200000)));   // -2h
+  bru.setVar("future", fmt(new Date(now.getTime() + 3600000))); // +1h
+}
+
+body:json {
+  {
+    "title": "测试任务",
+    "start_time": "{{past}}",
+    "end_time": "{{future}}"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.code: neq 0
+}
+
+tests {
+  test("开始早于当前被拒绝", function() {
+    expect(res.body.code).to.not.equal(0);
+    expect(res.body.message).to.include("当前");
+  });
+}

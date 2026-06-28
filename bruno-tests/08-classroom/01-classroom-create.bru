@@ -1,0 +1,41 @@
+meta {
+  name: 创建班级
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/classroom/create
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{teacherToken}}
+}
+
+body:json {
+  {
+    "name": "Bruno测试班级",
+    "description": "Bruno自动化测试创建的班级"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.code: eq 0
+  res.body.data.id: isDefined
+}
+
+script:post-response {
+  if (res.body.code === 0) {
+    bru.setEnvVar("classroomId", res.body.data.id);
+  }
+}
+
+tests {
+  test("创建班级成功", function() {
+    expect(res.body.code).to.equal(0);
+    expect(res.body.data.id).to.be.a("number");
+  });
+}

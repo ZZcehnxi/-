@@ -1,0 +1,33 @@
+meta {
+  name: 修改密码-恢复原密码
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/profile/changePassword
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{studentToken}}
+}
+
+body:json {
+  {
+    "old_password": "654321",
+    "new_password": "123456"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.code: eq 0
+}
+
+tests {
+  test("恢复原密码成功", function() {
+    expect(res.body.code).to.equal(0);
+  });
+}

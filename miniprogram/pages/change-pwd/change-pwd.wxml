@@ -1,0 +1,52 @@
+<view class="page" catch:touchmove="preventBubble">
+  <!-- 返回键 - 键盘弹出时隐藏防止误触 -->
+  <view class="back-btn {{isKeyboardShow ? 'hide' : ''}}" bindtap="goBack">←</view>
+
+  <!-- 内部滚动容器 -->
+  <view class="page-inner">
+    <!-- 顶部 -->
+    <view class="header">
+      <view class="header-title">修改密码</view>
+      <view class="header-sub">修改后需要重新登录</view>
+    </view>
+
+    <!-- 表单卡片 -->
+    <view class="form-card">
+      <view class="form-item">
+        <view class="form-label">原密码</view>
+        <view class="input-wrap {{focusOld ? 'input-focus' : ''}}">
+          <view class="input-icon"><view class="icon-lock"></view></view>
+          <input class="input-field" type="text" password placeholder="请输入原密码" placeholder-style="color:#B0BEC5"
+                 value="{{oldPassword}}" bindinput="onInput" data-k="oldPassword"
+                 bindfocus="onFocusOld" bindblur="onBlurOld"
+                 adjust-position="{{false}}" cursor-spacing="30" />
+        </view>
+      </view>
+      <view class="form-item">
+        <view class="form-label">新密码</view>
+        <view class="input-wrap {{focusNew ? 'input-focus' : ''}}">
+          <view class="input-icon"><view class="icon-lock"></view></view>
+          <input class="input-field" type="text" password placeholder="请输入新密码（至少6位）" placeholder-style="color:#B0BEC5"
+                 value="{{newPassword}}" bindinput="onInput" data-k="newPassword"
+                 bindfocus="onFocusNew" bindblur="onBlurNew"
+                 adjust-position="{{false}}" cursor-spacing="30" />
+        </view>
+      </view>
+      <view class="form-item">
+        <view class="form-label">确认密码</view>
+        <view class="input-wrap {{focusConfirm ? 'input-focus' : ''}}">
+          <view class="input-icon"><view class="icon-lock"></view></view>
+          <input class="input-field" type="text" password placeholder="请再次输入新密码" placeholder-style="color:#B0BEC5"
+                 value="{{confirmPassword}}" bindinput="onInput" data-k="confirmPassword"
+                 bindfocus="onFocusConfirm" bindblur="onBlurConfirm"
+                 adjust-position="{{false}}" cursor-spacing="30" />
+        </view>
+      </view>
+    </view>
+
+    <!-- 提交按钮 -->
+    <view class="btn-area">
+      <button class="btn-submit" loading="{{saving}}" bindtap="onSubmit">确认修改</button>
+    </view>
+  </view>
+</view>

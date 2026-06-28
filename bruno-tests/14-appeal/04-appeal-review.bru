@@ -1,0 +1,34 @@
+meta {
+  name: 审核申诉
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/appeal/review
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{teacherToken}}
+}
+
+body:json {
+  {
+    "id": {{appealId}},
+    "approve": true,
+    "note": "同意申诉"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.code: eq 0
+}
+
+tests {
+  test("审核申诉成功", function() {
+    expect(res.body.code).to.equal(0);
+  });
+}

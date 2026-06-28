@@ -1,0 +1,30 @@
+meta {
+  name: 审计日志统计
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/audit/stats
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{adminToken}}
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 200
+  res.body.code: eq 0
+}
+
+tests {
+  test("审计统计返回成功", function() {
+    expect(res.body.code).to.equal(0);
+  });
+}

@@ -1,0 +1,52 @@
+meta {
+  name: 提交驳回请假
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/leave/submit
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{studentToken}}
+}
+
+script:pre-request {
+  // 使用当前时间+60天作为开始，确保唯一
+  const now = new Date();
+  const p = (n) => String(n).padStart(2, "0");
+  const fmt = (d) => d.getFullYear() + "-" + p(d.getMonth()+1) + "-" + p(d.getDate()) + " 10:00:00";
+  const start = new Date(now.getTime() + 86400000 * 60);
+  const end = new Date(now.getTime() + 86400000 * 61);
+  bru.setVar("rejectStart", fmt(start));
+  bru.setVar("rejectEnd", fmt(end));
+}
+
+body:json {
+  {
+    "classroom_id": 2,
+    "start_time": "{{rejectStart}}",
+    "end_time": "{{rejectEnd}}",
+    "reason": "Bruno测试驳回请假"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.code: eq 0
+}
+
+script:post-response {
+  if (res.body.code === 0 && res.body.data && res.body.data.id) {
+    bru.setEnvVar("rejectLeaveId", res.body.data.id);
+  }
+}
+
+tests {
+  test("提交待驳回请假成功", function() {
+    expect(res.body.code).to.equal(0);
+  });
+}

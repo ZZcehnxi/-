@@ -1,0 +1,39 @@
+meta {
+  name: 批量导入
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/user/batchInport
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{token}}
+}
+
+script:pre-request {
+  const t = Date.now().toString().slice(-6);
+  bru.setVar("imp1", "bruimp_a" + t);
+  bru.setVar("imp2", "bruimp_b" + t);
+}
+
+body:json {
+  {
+    "csv": "username,name,role,student_id\n{{imp1}},导入甲,student,IA{{imp1}}\n{{imp2}},导入乙,student,IB{{imp2}}"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.code: eq 0
+}
+
+tests {
+  test("批量导入2条成功", function() {
+    expect(res.body.code).to.equal(0);
+    expect(res.body.data.success).to.equal(2);
+  });
+}

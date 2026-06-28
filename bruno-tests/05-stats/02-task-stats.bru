@@ -1,0 +1,34 @@
+meta {
+  name: 单任务统计
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/stats/task
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{token}}
+}
+
+body:json {
+  {
+    "id": {{activeTaskId}}
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.code: eq 0
+}
+
+tests {
+  test("单任务统计含已签/迟到数", function() {
+    expect(res.body.code).to.equal(0);
+    expect(res.body.data).to.have.property("checked_count");
+    expect(res.body.data).to.have.property("task");
+  });
+}

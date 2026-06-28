@@ -1,0 +1,34 @@
+meta {
+  name: 学生重复签到
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/record/checkin
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{studentToken}}
+}
+
+body:json {
+  {
+    "task_id": {{activeTaskId}},
+    "code": "{{activeCode}}"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.code: neq 0
+}
+
+tests {
+  test("重复签到被拒绝", function() {
+    expect(res.body.code).to.not.equal(0);
+    expect(res.body.message).to.include("已签到");
+  });
+}

@@ -1,0 +1,95 @@
+.page {
+  min-height: 100vh;
+  background: linear-gradient(to bottom, #FFFFFF 0%, #E8F8F5 20%, #B2EBE3 50%, #4ECDC4 100%);
+}
+
+/* Back button */
+.back-btn {
+  position: fixed;
+  top: calc(env(safe-area-inset-top) + 16rpx);
+  left: 20rpx;
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  background: rgba(255,255,255,.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  border: 1rpx solid rgba(255,255,255,.6);
+  box-shadow: 0 2rpx 16rpx rgba(0,0,0,.08);
+}
+
+/* Header */
+.header-bg {
+  padding: 120rpx 32rpx 48rpx 100rpx;
+  color: #FFF;
+}
+.header-title { font-size: 38rpx; font-weight: 800; color: #264653; text-align: center; }
+.header-sub { font-size: 24rpx; color: #5A7D7C; margin-top: 6rpx; }
+
+/* Content area */
+.content-area { padding: 0 24rpx; margin-top: 24rpx; position: relative; z-index: 2; }
+
+/* Empty state */
+.empty { text-align: center; padding: 120rpx 0; }
+.empty-icon { font-size: 80rpx; margin-bottom: 20rpx; display: flex; align-items: center; justify-content: center; }
+.empty-text { font-size: 28rpx; color: #A0B8B6; }
+
+/* Class card */
+.class-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255,255,255,.6);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 24rpx;
+  padding: 28rpx;
+  margin-bottom: 16rpx;
+  border: 1rpx solid rgba(255,255,255,.5);
+}
+.class-left { display: flex; align-items: center; flex: 1; }
+.class-icon-wrap { font-size: 44rpx; margin-right: 20rpx; display: flex; align-items: center; }
+.class-name { font-size: 30rpx; font-weight: 700; color: #264653; }
+.class-meta { font-size: 22rpx; color: #A0B8B6; margin-top: 6rpx; }
+
+/* Join button */
+.btn-join {
+  flex: 0 0 140rpx;
+  background: #26A69A;
+  color: #FFF;
+  border: none;
+  border-radius: 16rpx;
+  font-size: 26rpx;
+  height: 64rpx;
+  line-height: 64rpx;
+  padding: 0;
+  box-shadow: 0 4rpx 20rpx rgba(38,166,154,.2);
+}
+.btn-joined {
+  background: transparent;
+  color: #26A69A;
+  border: 2rpx solid rgba(38,166,154,.3);
+}
+
+/* ========== IconPark 线性图标 ========== */
+
+/* 学校建筑 */
+.icon-school {
+  width: 32rpx; height: 28rpx; position: relative;
+}
+.icon-school::before {
+  content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 28rpx; height: 18rpx; border: 3rpx solid currentColor;
+  border-top: none; border-radius: 0 0 4rpx 4rpx;
+}
+.icon-school::after {
+  content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 18rpx solid transparent; border-right: 18rpx solid transparent;
+  border-bottom: 14rpx solid currentColor;
+}
+

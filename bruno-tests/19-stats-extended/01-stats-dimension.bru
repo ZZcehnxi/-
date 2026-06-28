@@ -1,0 +1,32 @@
+meta {
+  name: 维度统计
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/stats/dimension
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{adminToken}}
+}
+
+body:json {
+  {
+    "dimension": "class"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.code: eq 0
+}
+
+tests {
+  test("维度统计返回成功", function() {
+    expect(res.body.code).to.equal(0);
+  });
+}

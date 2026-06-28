@@ -1,0 +1,35 @@
+meta {
+  name: MVP-不填时间应拒绝
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/task/add
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{teacherToken}}
+}
+
+body:json {
+  {
+    "title": "测试任务",
+    "start_time": "",
+    "end_time": ""
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.code: neq 0
+}
+
+tests {
+  test("不填时间被拒绝", function() {
+    expect(res.body.code).to.not.equal(0);
+    expect(res.body.message).to.include("时间");
+  });
+}

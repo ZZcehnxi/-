@@ -1,0 +1,32 @@
+meta {
+  name: 删除任务
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/task/del
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{teacherToken}}
+}
+
+body:json {
+  {
+    "id": {{taskId}}
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.code: eq 0
+}
+
+tests {
+  test("删除任务成功", function() {
+    expect(res.body.code).to.equal(0);
+  });
+}

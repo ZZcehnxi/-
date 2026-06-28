@@ -1,0 +1,30 @@
+meta {
+  name: 签到报告
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/record/report
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{studentToken}}
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 200
+  res.body.code: eq 0
+}
+
+tests {
+  test("签到报告返回成功", function() {
+    expect(res.body.code).to.equal(0);
+  });
+}

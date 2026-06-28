@@ -1,0 +1,70 @@
+<view class="page">
+  <!-- 顶部渐变 -->
+  <view class="hero">
+    <view class="avatar">{{ avatarLetter }}</view>
+    <view class="hero-name">{{ userInfo.name || userInfo.username || '未登录' }}</view>
+    <view class="hero-role">{{ userInfo.role === 'teacher' ? '教师' : userInfo.role === 'admin' ? '管理员' : '学生' }} · {{ userInfo.department || userInfo.class_name || '' }}</view>
+  </view>
+
+  <!-- 常用功能 -->
+  <view class="section-title">常用功能</view>
+  <view class="menu-grid">
+    <view class="grid-item" bindtap="goPage" data-url="/pages/leave-approve/leave-approve">
+      <view class="grid-icon gi-blue">
+        <view class="icon-file"></view>
+      </view>
+      <view class="grid-text">请假审批</view>
+    </view>
+    <view class="grid-item" bindtap="goPage" data-url="/pages/text-publish/text-publish">
+      <view class="grid-icon gi-teal">
+        <view class="icon-pen"></view>
+      </view>
+      <view class="grid-text">文字打卡</view>
+    </view>
+    <view class="grid-item" bindtap="goPage" data-url="/pages/text-history/text-history">
+      <view class="grid-icon gi-green">
+        <view class="icon-clipboard"></view>
+      </view>
+      <view class="grid-text">打卡记录</view>
+    </view>
+  </view>
+
+  <!-- 系统设置 -->
+  <view class="section-title">账号安全</view>
+  <view class="settings-card">
+    <view class="settings-item" bindtap="goSecurity">
+      <view class="settings-left">
+        <view class="settings-icon si-teal">
+          <view class="icon-shield"></view>
+        </view>
+        <view class="settings-text">安全设置</view>
+      </view>
+      <view class="settings-arrow">›</view>
+    </view>
+  </view>
+
+  <!-- 退出 -->
+  <view class="logout-card" bindtap="logout">
+    <view class="logout-text">退出登录</view>
+  </view>
+
+  <!-- 底部导航 -->
+  <view class="bottom-bar">
+    <view class="bottom-item" bindtap="goPublish">
+      <view class="bottom-icon"><view class="icon-file"></view></view>
+      <view class="bottom-text">发布签到</view>
+    </view>
+    <view class="bottom-item" bindtap="goPage" data-url="/pages/class-manage/class-manage">
+      <view class="bottom-icon"><view class="icon-school"></view></view>
+      <view class="bottom-text">班级管理</view>
+    </view>
+    <view class="bottom-item" bindtap="goHistory">
+      <view class="bottom-icon"><view class="icon-chart"></view></view>
+      <view class="bottom-text">签到记录</view>
+    </view>
+    <view class="bottom-item bottom-active" bindtap="goPersonal">
+      <view class="bottom-icon"><view class="icon-person"></view></view>
+      <view class="bottom-text">我的</view>
+    </view>
+  </view>
+</view>

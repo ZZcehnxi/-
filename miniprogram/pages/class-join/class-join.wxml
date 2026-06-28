@@ -1,0 +1,32 @@
+<view class="page">
+  <!-- Back button -->
+  <view class="back-btn" bindtap="goBack">←</view>
+
+  <view class="header-bg">
+    <view class="header-title">加入班级</view>
+    <view class="header-sub">浏览并加入你所在的班级</view>
+  </view>
+
+  <view class="content-area">
+    <view wx:if="{{classes.length === 0 && !loading}}" class="empty">
+      <view class="empty-icon"><view class="icon-school" style="width:64rpx;height:56rpx;"></view></view>
+      <view class="empty-text">暂无可加入的班级</view>
+    </view>
+
+    <view wx:for="{{classes}}" wx:key="id" class="class-card">
+      <view class="class-left">
+        <view class="class-icon-wrap"><view class="icon-school"></view></view>
+        <view class="class-info">
+          <view class="class-name">{{ item.name }}</view>
+          <view class="class-meta">教师：{{ item.teacher_name }} · {{ item.member_count || 0 }} 人</view>
+        </view>
+      </view>
+      <button class="btn-join {{myClassIds.indexOf(item.id) !== -1 ? 'btn-joined' : ''}}"
+              disabled="{{myClassIds.indexOf(item.id) !==-1}}"
+              loading="{{joining === item.id}}"
+              bindtap="onJoin" data-id="{{item.id}}" data-name="{{item.name}}">
+        {{ myClassIds.indexOf(item.id) !== -1 ? '已加入' : '加入' }}
+      </button>
+    </view>
+  </view>
+</view>

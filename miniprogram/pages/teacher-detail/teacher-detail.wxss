@@ -1,0 +1,20 @@
+.detail-title { font-size: 36rpx; font-weight: 700; margin-bottom: 24rpx; }
+.detail-row { font-size: 28rpx; color: #555; margin-bottom: 16rpx; }
+
+.stat-grid { display: flex; gap: 20rpx; margin-bottom: 24rpx; }
+.stat-cell {
+  flex: 1; background: #fff; border-radius: 20rpx; padding: 32rpx 0; text-align: center;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.04);
+}
+.stat-cell .num { font-size: 48rpx; font-weight: 700; color: #4a6cf7; }
+.stat-cell .lbl { font-size: 24rpx; color: #999; margin-top: 8rpx; }
+
+.section-title { font-size: 30rpx; font-weight: 600; margin: 12rpx 0 20rpx; }
+.stu-name { font-size: 30rpx; font-weight: 500; }
+.stu-no { font-size: 24rpx; color: #999; margin-left: 12rpx; }
+.check-time { display: block; font-size: 22rpx; color: #bbb; margin-top: 8rpx; text-align: right; }
+
+.btn-row { display: flex; gap: 20rpx; margin-top: 32rpx; }
+.op-btn { flex: 1; height: 88rpx; line-height: 88rpx; border-radius: 16rpx; font-size: 30rpx; }
+.op-end { background: #fff3e0; color: #f0883a; }
+.op-del { background: #fdecec; color: #e54545; }

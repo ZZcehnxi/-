@@ -1,0 +1,53 @@
+meta {
+  name: 提交申诉
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/appeal/submit
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{studentToken}}
+}
+
+script:pre-request {
+  // 先创建一个任务用于申诉
+  const now = new Date();
+  const p = (n) => String(n).padStart(2, "0");
+  const start = new Date(now.getTime() - 86400000);
+  const end = new Date(now.getTime() - 3600000);
+  const fmt = (d) => d.getFullYear() + "-" + p(d.getMonth()+1) + "-" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes()) + ":00";
+
+  // 使用已存在的任务 ID（从任务列表获取）
+  bru.setVar("appealTaskId", "49");
+}
+
+body:json {
+  {
+    "task_id": {{appealTaskId}},
+    "type": "appeal",
+    "reason": "Bruno测试申诉 - 因病缺勤",
+    "evidence": ""
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.code: eq 0
+}
+
+script:post-response {
+  if (res.body.code === 0 && res.body.data && res.body.data.id) {
+    bru.setEnvVar("appealId", res.body.data.id);
+  }
+}
+
+tests {
+  test("提交申诉成功", function() {
+    expect(res.body.code).to.equal(0);
+  });
+}

@@ -1,0 +1,32 @@
+meta {
+  name: 活体录入状态
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/liveness/enroll/status
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{studentToken}}
+}
+
+body:json {
+  {
+    "session_token": "test_session"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.code: neq 0
+}
+
+tests {
+  test("活体录入状态查询（无效token被拒绝）", function() {
+    expect(res.body.code).to.not.equal(0);
+  });
+}

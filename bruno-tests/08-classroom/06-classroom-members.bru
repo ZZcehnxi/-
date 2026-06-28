@@ -1,0 +1,32 @@
+meta {
+  name: 班级成员列表
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/classroom/members
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{teacherToken}}
+}
+
+body:json {
+  {
+    "id": {{classroomId}}
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.code: eq 0
+}
+
+tests {
+  test("获取班级成员成功", function() {
+    expect(res.body.code).to.equal(0);
+  });
+}

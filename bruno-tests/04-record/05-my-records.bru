@@ -1,0 +1,35 @@
+meta {
+  name: 学生我的记录
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/record/myList
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{studentToken}}
+}
+
+body:json {
+  {
+    "pageNum": 1,
+    "pageSize": 20
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.code: eq 0
+}
+
+tests {
+  test("我的签到记录返回", function() {
+    expect(res.body.code).to.equal(0);
+    expect(res.body.data).to.be.an("array");
+    expect(res.body.totalNum).to.be.at.least(1);
+  });
+}

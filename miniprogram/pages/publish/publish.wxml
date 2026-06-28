@@ -1,0 +1,192 @@
+<view class="page">
+  <!-- 顶部区域 -->
+  <view class="hero">
+    <view class="hero-top">
+      <view>
+        <view class="hero-greeting">Hi, {{ userInfo.name || '老师' }} 👋</view>
+        <view class="hero-sub">今日已发布 {{ allTasks.length }} 个任务</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 搜索栏 -->
+  <view class="search-card">
+    <view class="search-icon-wrap"><view class="icon-search"></view></view>
+    <input class="search-input" placeholder="搜索签到任务" placeholder-style="color:#A0B8B6" value="{{keyword}}" bindinput="onSearch" />
+  </view>
+
+  <!-- 快捷操作 -->
+  <view class="action-row">
+    <view class="action-btn action-primary" bindtap="showCreateForm">
+      <view class="action-icon">+</view>
+      <view class="action-text">发布签到</view>
+    </view>
+    <view class="action-btn action-secondary" bindtap="goTextPublish">
+      <view class="action-icon-text">✍️</view>
+      <view class="action-text">文字打卡</view>
+    </view>
+  </view>
+
+  <!-- 任务列表 -->
+  <view class="section-title" wx:if="{{filteredTasks.length > 0}}">签到任务</view>
+
+  <view wx:if="{{filteredTasks.length === 0 && !loading}}" class="empty">
+    <view class="empty-icon-wrap">
+      <view class="icon-clipboard"></view>
+    </view>
+    <view class="empty-text">暂无签到任务</view>
+    <view class="empty-sub">点击上方"发布签到"创建</view>
+  </view>
+
+  <view wx:for="{{filteredTasks}}" wx:key="id" class="task-card">
+    <view class="task-top">
+      <view class="task-title">{{ item.title }}</view>
+      <view class="task-tag tag-{{item.status}}">
+        {{ item.status === 'active' ? '进行中' : (item.status === 'ended' ? '已结束' : '未开始') }}
+      </view>
+    </view>
+    <view class="task-info">
+      <view class="task-info-item">📚 {{ item.course_name || '通用' }}</view>
+      <view class="task-info-item">⏰ {{ item.start_time ? item.start_time.slice(11,16) : '' }} - {{ item.end_time ? item.end_time.slice(11,16) : '' }}</view>
+    </view>
+    <view class="task-meta">
+      <view class="task-meta-item">{{ item.checkin_method === 'text' ? '文字打卡' : (item.checkin_method === 'both' ? '定位+人脸' : (item.checkin_method === 'gps' ? '定位' : (item.checkin_method === 'face' ? '人脸' : '签到码'))) }}</view>
+      <view class="task-meta-item" wx:if="{{item.classroom_ids}}">已关联班级</view>
+    </view>
+    <view class="task-actions">
+      <view class="task-action-btn" bindtap="viewDetail" data-id="{{item.id}}">详情</view>
+      <view class="task-action-btn btn-warn" wx:if="{{item.status === 'active'}}" bindtap="endTask" data-id="{{item.id}}">结束</view>
+    </view>
+  </view>
+
+  <!-- 发布签到弹窗 — 半屏抽屉 -->
+  <view class="modal-mask" wx:if="{{showForm}}" bindtap="hideForm">
+    <view class="drawer" catchtap="preventBubble">
+      <!-- 拖拽条 -->
+      <view class="drawer-handle"></view>
+      <view class="drawer-title">发布签到</view>
+
+      <scroll-view scroll-y class="drawer-scroll">
+        <!-- 签到标题 -->
+        <view class="field">
+          <view class="field-label">签到标题</view>
+          <view class="field-box">
+            <input class="field-input" placeholder="如：第三节课签到" placeholder-style="color:#B0BEC5" value="{{title}}" bindinput="onTitleInput" />
+          </view>
+        </view>
+
+        <!-- 起止时间 -->
+        <view class="field">
+          <view class="field-label">起止时间</view>
+          <view class="time-pair">
+            <picker mode="date" value="{{startDate}}" bindchange="onStartDateChange">
+              <view class="time-cell">{{startDate || '开始日期'}}</view>
+            </picker>
+            <view class="time-arrow">→</view>
+            <picker mode="time" value="{{startTime}}" bindchange="onStartTimeChange">
+              <view class="time-cell">{{startTime || '开始时间'}}</view>
+            </picker>
+          </view>
+          <view class="time-pair" style="margin-top:12rpx;">
+            <picker mode="date" value="{{endDate}}" bindchange="onEndDateChange">
+              <view class="time-cell">{{endDate || '结束日期'}}</view>
+            </picker>
+            <view class="time-arrow">→</view>
+            <picker mode="time" value="{{endTime}}" bindchange="onEndTimeChange">
+              <view class="time-cell">{{endTime || '结束时间'}}</view>
+            </picker>
+          </view>
+        </view>
+
+        <!-- 选择班级 -->
+        <view class="field">
+          <view class="field-label">选择班级</view>
+          <view wx:if="{{classrooms.length === 0}}" class="field-empty">暂无班级</view>
+          <view class="chip-grid">
+            <view wx:for="{{classrooms}}" wx:key="id"
+                  class="chip {{item.isSelected ? 'chip-on' : ''}}"
+                  bindtap="toggleClassroom" data-id="{{item.id}}">
+              <text class="chip-icon" wx:if="{{item.isSelected}}">✓</text>
+              {{item.name}}
+            </view>
+          </view>
+        </view>
+
+        <!-- 签到方式 -->
+        <view class="field">
+          <view class="field-label">签到方式</view>
+          <view class="chip-grid">
+            <view wx:for="{{methods}}" wx:key="value"
+                  class="chip {{item.isSelected ? 'chip-on' : ''}}"
+                  bindtap="toggleMethod" data-value="{{item.value}}">
+              <text class="chip-icon" wx:if="{{item.isSelected}}">✓</text>
+              {{item.label}}
+            </view>
+          </view>
+        </view>
+
+        <!-- 签到码 -->
+        <view wx:if="{{showCodeInput}}" class="field">
+          <view class="field-label">签到码</view>
+          <view class="field-box">
+            <input class="field-input" type="number" placeholder="请输入签到码" placeholder-style="color:#B0BEC5" value="{{checkinCode}}" bindinput="onCodeInput" />
+          </view>
+        </view>
+
+        <!-- 地图 -->
+        <view wx:if="{{showMap}}" class="field">
+          <view class="field-label">选择签到中心点</view>
+          <view class="map-card">
+            <map class="map-view" latitude="{{mapLat}}" longitude="{{mapLng}}" scale="{{mapScale}}"
+                 markers="{{markers}}" circles="{{circles}}" show-location bindtap="onMapTap" />
+            <view class="map-label">📍 {{mapLat}}, {{mapLng}}</view>
+          </view>
+        </view>
+
+        <!-- 范围 -->
+        <view wx:if="{{showRange}}" class="field">
+          <view class="field-label">签到范围</view>
+          <view class="axis-wrap">
+            <view class="axis-track">
+              <view class="axis-fill" style="width: {{rangeIndex / (rangeOptions.length - 1) * 100}}%"></view>
+            </view>
+            <view class="axis-points">
+              <view wx:for="{{rangeOptions}}" wx:key="value"
+                    class="axis-point {{rangeIndex === index ? 'point-active' : ''}}"
+                    bindtap="onRangeTap" data-index="{{index}}">
+                <view class="point-dot"></view>
+                <view class="point-label">{{ item.label }}</view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+
+      <!-- 底部按钮（固定） -->
+      <view class="drawer-footer">
+        <view class="btn-cancel-text" bindtap="hideForm">取消</view>
+        <button class="btn-publish" bindtap="publish">{{publishing ? '发布中...' : '确认发布'}}</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部导航 -->
+  <view class="bottom-bar">
+    <view class="bottom-item bottom-active" bindtap="goPublish">
+      <view class="bottom-icon"><view class="icon-file"></view></view>
+      <view class="bottom-text">发布签到</view>
+    </view>
+    <view class="bottom-item" bindtap="goPage" data-url="/pages/class-manage/class-manage">
+      <view class="bottom-icon"><view class="icon-school"></view></view>
+      <view class="bottom-text">班级管理</view>
+    </view>
+    <view class="bottom-item" bindtap="goHistory">
+      <view class="bottom-icon"><view class="icon-chart"></view></view>
+      <view class="bottom-text">签到记录</view>
+    </view>
+    <view class="bottom-item" bindtap="goPersonal">
+      <view class="bottom-icon"><view class="icon-person"></view></view>
+      <view class="bottom-text">我的</view>
+    </view>
+  </view>
+</view>

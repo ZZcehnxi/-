@@ -1,0 +1,37 @@
+meta {
+  name: 用户列表过滤
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/user/list
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{token}}
+}
+
+body:json {
+  {
+    "pageNum": 1,
+    "pageSize": 20,
+    "role": "teacher"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.code: eq 0
+}
+
+tests {
+  test("过滤后全部为教师角色", function() {
+    expect(res.body.code).to.equal(0);
+    res.body.data.forEach(function(u) {
+      expect(u.role).to.equal("teacher");
+    });
+  });
+}

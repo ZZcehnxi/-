@@ -1,0 +1,34 @@
+meta {
+  name: 绑定手机号-验证码校验
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/profile/bind
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{studentToken}}
+}
+
+body:json {
+  {
+    "kind": "phone",
+    "value": "13800138001",
+    "code": "wrong_code"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.code: neq 0
+}
+
+tests {
+  test("错误验证码被拒绝", function() {
+    expect(res.body.code).to.not.equal(0);
+  });
+}

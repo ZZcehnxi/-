@@ -1,0 +1,32 @@
+meta {
+  name: 学生加入班级
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/classroom/addMember
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{studentToken}}
+}
+
+body:json {
+  {
+    "classroom_id": {{classroomId}}
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.code: eq 0
+}
+
+tests {
+  test("加入班级成功", function() {
+    expect(res.body.code).to.equal(0);
+  });
+}

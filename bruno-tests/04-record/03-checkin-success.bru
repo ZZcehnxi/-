@@ -1,0 +1,34 @@
+meta {
+  name: 学生正确签到
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/record/checkin
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{studentToken}}
+}
+
+body:json {
+  {
+    "task_id": {{activeTaskId}},
+    "code": "{{activeCode}}"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.code: eq 0
+}
+
+tests {
+  test("正确签到码签到成功", function() {
+    expect(res.body.code).to.equal(0);
+    expect(["checked", "late"]).to.include(res.body.data.status);
+  });
+}

@@ -1,0 +1,126 @@
+.page {
+  min-height: 100vh;
+  background: linear-gradient(to bottom, #FFFFFF 0%, #E8F8F5 25%, #B2EBE3 60%, #4ECDC4 100%);
+  padding-bottom: 160rpx;
+}
+
+/* 英雄区 */
+.hero {
+  text-align: center; padding: 60rpx 32rpx 40rpx;
+  position: relative; z-index: 1;
+}
+.avatar {
+  width: 120rpx; height: 120rpx; border-radius: 50%; margin: 0 auto 20rpx;
+  background: linear-gradient(135deg, rgba(38,166,154,.15), rgba(13,148,136,.08));
+  border: 3rpx solid rgba(38,166,154,.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 48rpx; font-weight: 800; color: #26A69A;
+}
+.hero-name { font-size: 36rpx; font-weight: 800; color: #1A3C3A; }
+.hero-role { font-size: 26rpx; color: #5A7D7C; margin-top: 8rpx; }
+
+/* 分区标题 */
+.section-title {
+  font-size: 26rpx; color: #5A7D7C; font-weight: 600;
+  padding: 0 32rpx; margin: 24rpx 0 16rpx;
+}
+
+/* 功能网格 */
+.menu-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 20rpx;
+  padding: 0 28rpx; margin-bottom: 8rpx;
+}
+.grid-item {
+  background: rgba(255,255,255,.7); backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 24rpx; padding: 28rpx 12rpx; text-align: center;
+  border: 1rpx solid rgba(255,255,255,.5);
+  box-shadow: 0 2rpx 16rpx rgba(17,94,89,.04);
+}
+.grid-icon {
+  width: 80rpx; height: 80rpx; border-radius: 20rpx; margin: 0 auto 12rpx;
+  display: flex; align-items: center; justify-content: center;
+}
+.gi-green { background: rgba(38,166,154,.1); }
+.gi-blue { background: rgba(91,141,239,.1); }
+.gi-orange { background: rgba(233,162,59,.1); }
+.gi-teal { background: rgba(13,148,136,.1); }
+.grid-text { font-size: 24rpx; color: #374151; font-weight: 500; }
+
+/* 设置卡片 */
+.settings-card {
+  margin: 0 28rpx; background: rgba(255,255,255,.7); backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px); border-radius: 24rpx; overflow: hidden;
+  border: 1rpx solid rgba(255,255,255,.5);
+  box-shadow: 0 2rpx 16rpx rgba(17,94,89,.04);
+}
+.settings-item {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 28rpx 28rpx;
+}
+.settings-left { display: flex; align-items: center; }
+.settings-icon {
+  width: 48rpx; height: 48rpx; border-radius: 14rpx; margin-right: 18rpx;
+  display: flex; align-items: center; justify-content: center;
+}
+.si-green { background: rgba(38,166,154,.1); }
+.si-blue { background: rgba(91,141,239,.1); }
+.si-red { background: rgba(229,115,115,.1); }
+.si-teal { background: rgba(38,166,154,.1); }
+.settings-text { font-size: 30rpx; color: #374151; font-weight: 500; }
+.settings-arrow { font-size: 28rpx; color: #C0D0CE; }
+.settings-divider { height: 1rpx; background: linear-gradient(to right, transparent, rgba(38,166,154,.08), transparent); margin: 0 28rpx; }
+
+/* 退出登录 */
+.logout-card {
+  margin: 24rpx 28rpx 0; background: rgba(255,255,255,.7); backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px); border-radius: 24rpx; padding: 28rpx;
+  border: 1rpx solid rgba(255,255,255,.5); text-align: center;
+  box-shadow: 0 2rpx 16rpx rgba(17,94,89,.04);
+}
+.logout-text { font-size: 30rpx; color: #E57373; font-weight: 600; }
+
+/* 图标 */
+.icon-school { width: 32rpx; height: 28rpx; position: relative; }
+.icon-school::before { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 28rpx; height: 18rpx; border: 3rpx solid currentColor; border-top: none; border-radius: 0 0 4rpx 4rpx; }
+.icon-school::after { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 18rpx solid transparent; border-right: 18rpx solid transparent; border-bottom: 14rpx solid currentColor; }
+.icon-file { width: 28rpx; height: 32rpx; border: 3rpx solid currentColor; border-radius: 4rpx; position: relative; }
+.icon-file::before { content: ''; position: absolute; top: 8rpx; left: 5rpx; width: 14rpx; height: 3rpx; background: currentColor; border-radius: 2rpx; }
+.icon-file::after { content: ''; position: absolute; top: 16rpx; left: 5rpx; width: 10rpx; height: 3rpx; background: currentColor; border-radius: 2rpx; }
+.icon-person { width: 14rpx; height: 14rpx; border: 2.5rpx solid currentColor; border-radius: 50%; position: relative; }
+.icon-person::after { content: ''; position: absolute; bottom: -4rpx; left: 50%; transform: translateX(-50%); width: 12rpx; height: 6rpx; border: 2.5rpx solid currentColor; border-bottom: none; border-radius: 8rpx 8rpx 0 0; }
+.icon-pen { width: 24rpx; height: 24rpx; border: 3rpx solid currentColor; border-radius: 50%; position: relative; }
+.icon-pen::after { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%) rotate(45deg); width: 12rpx; height: 3rpx; background: currentColor; }
+.icon-bell { width: 24rpx; height: 24rpx; border: 3rpx solid currentColor; border-radius: 50% 50% 4rpx 4rpx; position: relative; }
+.icon-bell::after { content: ''; position: absolute; bottom: -4rpx; left: 50%; transform: translateX(-50%); width: 10rpx; height: 4rpx; background: currentColor; border-radius: 0 0 4rpx 4rpx; }
+.icon-clipboard { width: 22rpx; height: 28rpx; border: 3rpx solid currentColor; border-radius: 4rpx; position: relative; }
+.icon-clipboard::before { content: ''; position: absolute; top: -4rpx; left: 50%; transform: translateX(-50%); width: 12rpx; height: 6rpx; border: 3rpx solid currentColor; border-bottom: none; border-radius: 4rpx 4rpx 0 0; }
+.icon-lock { width: 22rpx; height: 26rpx; border: 3rpx solid currentColor; border-radius: 4rpx; position: relative; }
+.icon-lock::before { content: ''; position: absolute; top: -10rpx; left: 50%; transform: translateX(-50%); width: 12rpx; height: 8rpx; border: 3rpx solid currentColor; border-bottom: none; border-radius: 6rpx 6rpx 0 0; }
+.icon-shield { width: 22rpx; height: 26rpx; border: 3rpx solid currentColor; border-radius: 4rpx 4rpx 8rpx 8rpx; position: relative; }
+.icon-shield::after { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 6rpx; height: 6rpx; border: 2rpx solid currentColor; border-radius: 50%; }
+.icon-logout { width: 24rpx; height: 22rpx; border: 3rpx solid currentColor; border-radius: 4rpx; position: relative; }
+.icon-logout::after { content: ''; position: absolute; top: 50%; right: -6rpx; width: 8rpx; height: 3rpx; background: currentColor; }
+.icon-chart { width: 30rpx; height: 26rpx; position: relative; }
+.icon-chart::before { content: ''; position: absolute; bottom: 0; left: 2rpx; width: 6rpx; height: 12rpx; background: currentColor; border-radius: 2rpx; }
+.icon-chart::after { content: ''; position: absolute; bottom: 0; right: 2rpx; width: 6rpx; height: 20rpx; background: currentColor; border-radius: 2rpx; }
+
+/* 底部导航 */
+.bottom-bar {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  display: flex; justify-content: space-around;
+  background: rgba(255,255,255,.7); backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  padding: 20rpx 0 40rpx;
+  box-shadow: 0 -4rpx 20rpx rgba(0,0,0,.06);
+  border-radius: 32rpx 32rpx 0 0; z-index: 10;
+}
+.bottom-item { text-align: center; flex: 1; }
+.bottom-icon {
+  width: 80rpx; height: 80rpx; border-radius: 20rpx; margin: 0 auto 8rpx;
+  background: rgba(168,230,207,.25); display: flex; align-items: center;
+  justify-content: center; font-size: 36rpx;
+}
+.bottom-text { font-size: 22rpx; color: #264653; font-weight: 500; }
+.bottom-active .bottom-icon { background: rgba(38,166,154,.15); }
+.bottom-active .bottom-text { color: #26A69A; font-weight: 600; }

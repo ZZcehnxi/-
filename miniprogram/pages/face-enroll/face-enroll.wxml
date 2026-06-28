@@ -1,0 +1,43 @@
+<view class="page">
+  <!-- 摄像头全屏背景 -->
+  <camera class="camera" device-position="front" flash="off" mode="normal">
+    <!-- 半透明遮罩 -->
+    <view class="overlay">
+      <!-- 顶部栏 -->
+      <view class="top-bar">
+        <view class="top-title">人脸录入</view>
+        <view class="top-skip" bindtap="onSkip">跳过</view>
+      </view>
+
+      <!-- 中间取景框 -->
+      <view class="frame-area">
+        <view class="face-frame">
+          <view class="frame-corner corner-tl"></view>
+          <view class="frame-corner corner-tr"></view>
+          <view class="frame-corner corner-bl"></view>
+          <view class="frame-corner corner-br"></view>
+        </view>
+        <!-- 动作提示 -->
+        <view class="hint-area">
+          <view class="hint-text">{{ message || currentHint }}</view>
+        </view>
+      </view>
+
+      <!-- 底部信息 -->
+      <view class="bottom-info">
+        <view class="progress-dots">
+          <view wx:for="{{actions}}" wx:key="*this" class="dot-wrap">
+            <view class="dot dot-{{stepStatus[index]}}">
+              <text wx:if="{{stepStatus[index] === 'done'}}">✓</text>
+              <text wx:else>{{ index + 1 }}</text>
+            </view>
+            <view class="dot-label">{{ item === 'blink' ? '眨眼' : (item === 'turn_left' ? '左转' : (item === 'turn_right' ? '右转' : '张嘴')) }}</view>
+          </view>
+        </view>
+        <view class="progress-text">第 {{ currentAction + 1 }} 步 / 共 {{ actions.length }} 步</view>
+        <view class="timer" wx:if="{{sessionStatus === 'pending'}}">已用时 {{ elapsed }} 秒</view>
+        <button class="btn-retry" wx:if="{{sessionStatus !== 'pending'}}" bindtap="onRetry">重新录入</button>
+      </view>
+    </view>
+  </camera>
+</view>

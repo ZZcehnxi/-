@@ -1,0 +1,40 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -s http://localhost:8080/api/v1/health)",
+      "Bash(curl -s -X POST http://localhost:8080/api/v1/auth/register -H \"Content-Type: application/json\" -d \"{\\\\\"role\\\\\":\\\\\"student\\\\\",\\\\\"username\\\\\":\\\\\"stu01\\\\\",\\\\\"password\\\\\":\\\\\"123456\\\\\",\\\\\"name\\\\\":\\\\\"test\\\\\"}\")",
+      "Bash(mkdir -p /c/Users/LAN/Desktop/test/attendance-system/.vscode)",
+      "Bash(netstat -ano)",
+      "Bash(taskkill //F //PID 31396)",
+      "Bash(uv add *)",
+      "Bash(taskkill //F //IM python.exe)",
+      "Bash(nohup .venv/Scripts/python.exe main.py)",
+      "Bash(curl -s -c /tmp/cookies.txt -L -X POST http://localhost:8080/login -d 'username=tch01&password=123456' -o /dev/null -w 'HTTP %{http_code}')",
+      "Bash(curl -s -b /tmp/cookies.txt http://localhost:8080/teacher/dashboard)",
+      "Bash(curl -s -b /tmp/cookies.txt -L -X POST http://localhost:8080/teacher/tasks/new --data-urlencode title=高等数学课堂签到 --data-urlencode course_name=高等数学 --data-urlencode task_type=single --data-urlencode checkin_method=code --data-urlencode checkin_code=9527 --data-urlencode start_time=2026-06-23T14:30 --data-urlencode end_time=2026-06-23T17:30 --data-urlencode target_class=计算机2024 -o /dev/null -w 'HTTP %{http_code} Location: %{url_effective}')",
+      "Bash(curl -s -v -X POST http://localhost:8080/login -d 'username=tch01&password=123456')",
+      "Bash(curl -s -v -b /tmp/cookies.txt http://localhost:8080/teacher/dashboard)",
+      "Bash(curl -s -D - --cookie-jar /tmp/cj.txt -X POST http://localhost:8080/login --data-urlencode username=teacher01 --data-urlencode password=123456 -o /dev/null)",
+      "Bash(curl -s --cookie /tmp/cj.txt http://localhost:8080/teacher/dashboard)",
+      "Bash(curl -s -X POST http://localhost:8080/register --data-urlencode role=teacher --data-urlencode username=t --data-urlencode password=123456 --data-urlencode name=Test --data-urlencode teacher_id=T001 -o /dev/null -w 'reg: %{http_code}\\\\n')",
+      "Bash(curl -s -D - -X POST http://localhost:8080/login --data-urlencode username=t --data-urlencode password=123456 -o /dev/null)",
+      "Bash(curl -s -X POST http://localhost:8080/login --data-urlencode username=t --data-urlencode password=123456)",
+      "Bash(curl -s -X POST http://localhost:8080/register -d 'role=teacher&username=t1&password=123456&name=Test&teacher_id=TT01' -w ' reg:%{http_code}\\\\n')",
+      "Bash(curl -s -D - -X POST http://localhost:8080/login -d 'username=t1&password=123456' -o /dev/null)",
+      "Bash(curl -s -D - -X POST http://localhost:8080/login -d \"username=t1&password=123456\")",
+      "Bash(curl -s -X POST http://localhost:8080/register -d \"role=teacher&username=t1&password=123456&name=Test&teacher_id=TT01\" -o /dev/null -w \"reg:%{http_code}\\\\n\")",
+      "Bash(.venv/Scripts/python.exe -c ' *)",
+      "Bash(sed -i 's/now_ts = datetime\\\\.now\\(timezone\\\\.utc\\)\\\\.replace\\(tzinfo=None\\)\\\\.timestamp\\(\\)/now_ts = datetime.now\\(timezone.utc\\).timestamp\\(\\)/' /c/Users/LAN/Desktop/test/attendance-system/app/pages.py)",
+      "Bash(sed -i 's/\\\\.replace\\(tzinfo=None\\)\\\\.timestamp\\(\\)/.timestamp\\(\\)/' /c/Users/LAN/Desktop/test/attendance-system/app/pages.py)",
+      "Bash(taskkill //F //IM python.exe 2>/dev/null; rm -f /c/Users/LAN/Desktop/test/attendance-system/data/attendance.db*; sleep 1; nohup .venv/Scripts/python.exe main.py > /dev/null 2>&1 & sleep 3; echo \"OK\")",
+      "Bash(curl -s -X POST http://localhost:8080/register -d \"role=teacher&username=admin&password=123456&name=管理员&teacher_id=T001&department=计算机系\" -w \" %{http_code}\")",
+      "Bash(curl -s -X POST http://127.0.0.1:8080/auth/login -H 'Content-Type: application/json' -d '{\"username\":\"teacher01\",\"password\":\"12345678\"}')",
+      "Bash(curl -s -X POST http://127.0.0.1:8080/classroom/list -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjo2LCJ1c2VybmFtZSI6ImFkbWluIiwicm9sZSI6ImFkbWluIiwidHYiOjAsImV4cCI6MTc4MzIyMjIyOSwiaWF0IjoxNzgyNjE3NDI5fQ.fRZGn0_cItCf1LsgAuOCT3cMq9L8J7Wm8XXEZay190w' -d '{\"page\":1,\"page_size\":5}')",
+      "Bash(curl -s -X POST http://127.0.0.1:8080/leave/submit -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjo5LCJ1c2VybmFtZSI6InN0dWRlbnQwMSIsInJvbGUiOiJzdHVkZW50IiwidHYiOjIsImV4cCI6MTc4MzIyMjIxNywiaWF0IjoxNzgyNjE3NDE3fQ.TT0uzxRPUYrZsfhukHWOR3ZSk-M66fMFlr_xZGW0ppU' -d '{\"classroom_id\":3,\"start_time\":\"2026-07-01 10:00:00\",\"end_time\":\"2026-07-02 10:00:00\",\"reason\":\"测试请假\"}')"
+    ],
+    "additionalDirectories": [
+      "C:\\Users\\LAN\\Desktop\\test\\attendance-system",
+      "C:\\Users\\LAN\\Desktop\\test\\attendance-system\\data"
+    ]
+  }
+}

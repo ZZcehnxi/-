@@ -1,0 +1,32 @@
+meta {
+  name: 删除班级
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/classroom/delete
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{teacherToken}}
+}
+
+body:json {
+  {
+    "id": {{classroomId}}
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.code: eq 0
+}
+
+tests {
+  test("删除班级成功", function() {
+    expect(res.body.code).to.equal(0);
+  });
+}

@@ -1,0 +1,43 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/register/register",
+    "pages/student-home/student-home",
+    "pages/student-checkin/student-checkin",
+    "pages/student-records/student-records",
+    "pages/appeal-submit/appeal-submit",
+    "pages/appeal-list/appeal-list",
+    "pages/class-join/class-join",
+    "pages/settings/settings",
+    "pages/face-guide/face-guide",
+    "pages/face-enroll/face-enroll",
+    "pages/face-success/face-success",
+    "pages/leave-submit/leave-submit",
+    "pages/publish/publish",
+    "pages/history/history",
+    "pages/task-detail/task-detail",
+    "pages/class-manage/class-manage",
+    "pages/class-students/class-students",
+    "pages/leave-approve/leave-approve",
+    "pages/text-publish/text-publish",
+    "pages/text-history/text-history",
+    "pages/personal/personal",
+    "pages/notice/notice",
+    "pages/change-pwd/change-pwd",
+    "pages/security/security"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#115E59",
+    "navigationBarTitleText": "同勤",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#EFF6F4"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于定位打卡，确认你在校区范围内"
+    }
+  },
+  "requiredPrivateInfos": ["getLocation"]
+}

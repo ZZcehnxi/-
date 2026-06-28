@@ -1,0 +1,48 @@
+meta {
+  name: MVP-课程签到无周期应拒绝
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/task/add
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{teacherToken}}
+}
+
+script:pre-request {
+  function fmt(d) {
+    const p = (n) => String(n).padStart(2, "0");
+    return d.getFullYear() + "-" + p(d.getMonth()+1) + "-" + p(d.getDate())
+      + " " + p(d.getHours()) + ":" + p(d.getMinutes()) + ":00";
+  }
+  const now = new Date();
+  bru.setVar("s", fmt(new Date(now.getTime() + 3600000)));
+  bru.setVar("e", fmt(new Date(now.getTime() + 7200000)));
+}
+
+body:json {
+  {
+    "title": "课程签到无周期",
+    "type": "course",
+    "checkin_code": "1234",
+    "start_time": "{{s}}",
+    "end_time": "{{e}}"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.code: neq 0
+}
+
+tests {
+  test("课程签到缺周期被拒绝", function() {
+    expect(res.body.code).to.not.equal(0);
+    expect(res.body.message).to.include("周期");
+  });
+}

@@ -1,0 +1,32 @@
+meta {
+  name: 审计日志详情
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/audit/detail
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{adminToken}}
+}
+
+body:json {
+  {
+    "id": 800
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.code: eq 0
+}
+
+tests {
+  test("审计日志详情返回成功", function() {
+    expect(res.body.code).to.equal(0);
+  });
+}

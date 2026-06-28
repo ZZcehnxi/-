@@ -1,0 +1,95 @@
+<view class="page">
+  <!-- Back button -->
+  <view class="back-btn" bindtap="goBack">←</view>
+
+  <!-- Header area -->
+  <view class="header-bg">
+    <view class="header-icon">
+      <view wx:if="{{method === 'code'}}" class="icon-key"></view>
+      <view wx:elif="{{method === 'gps'}}" class="icon-pin"></view>
+      <view wx:elif="{{method === 'face'}}" class="icon-person"></view>
+      <view wx:else class="icon-lock"></view>
+    </view>
+    <view class="header-title">{{ title }}</view>
+    <view class="header-sub">
+      <text wx:if="{{method === 'code'}}">签到码签到</text>
+      <text wx:elif="{{method === 'gps'}}">定位签到</text>
+      <text wx:elif="{{method === 'face'}}">人脸识别签到</text>
+      <text wx:elif="{{method === 'text'}}">文字打卡</text>
+      <text wx:else>定位 + 人脸识别</text>
+    </view>
+  </view>
+
+  <view class="content-area">
+
+    <!-- Check code -->
+    <view class="card" wx:if="{{method === 'code'}}">
+      <view class="card-label">输入签到码</view>
+      <view class="code-box">
+        <input class="code-input" type="number" maxlength="8"
+               placeholder="请输入签到码" placeholder-style="color:#A0B8B6"
+               model:value="{{code}}" focus="{{true}}" />
+      </view>
+    </view>
+
+    <!-- GPS location -->
+    <view class="card" wx:if="{{method === 'gps' || method === 'both'}}">
+      <view class="card-label">当前位置</view>
+      <view class="loc-row">
+        <view class="loc-dot {{lat ? 'dot-on' : 'dot-off'}}"></view>
+        <view class="loc-info">
+          <view class="loc-text">{{ locText || '正在获取...' }}</view>
+          <view class="loc-sub">{{ lat ? '定位已获取' : '请授权位置权限' }}</view>
+        </view>
+        <view class="loc-refresh" bindtap="getLocation">刷新</view>
+      </view>
+    </view>
+
+    <!-- Text checkin -->
+    <view class="card" wx:if="{{method === 'text'}}">
+      <view class="card-label">打卡要求</view>
+      <view class="requirement-text">{{ requirement || '请输入打卡内容' }}</view>
+      <view class="card-label" style="margin-top:24rpx;">打卡内容 <text style="color:#E57373;">*</text></view>
+      <textarea class="text-area" placeholder="请输入打卡内容，不少于10个字" placeholder-style="color:#A0B8B6"
+                maxlength="500" value="{{textContent}}" bindinput="onTextInput" />
+      <view class="text-count">{{ textContent.length }}/500</view>
+    </view>
+
+    <!-- Face recognition -->
+    <view class="card" wx:if="{{method === 'face' || method === 'both'}}">
+      <view class="card-label">人脸识别</view>
+      <view wx:if="{{!hasFace}}" class="face-warn">
+        <view class="warn-text"><view class="icon-warning" style="display:inline-block;vertical-align:middle;margin-right:8rpx;"></view>尚未录入人脸，请先到设置页录入</view>
+      </view>
+      <block wx:else>
+        <view class="face-capture" bindtap="takePhoto">
+          <image wx:if="{{photoPath}}" src="{{photoPath}}" mode="aspectFill" class="face-img" />
+          <view wx:else class="face-empty">
+            <view class="face-icon"><view class="icon-camera"></view></view>
+            <view class="face-tip">点击拍摄人脸</view>
+          </view>
+        </view>
+        <view class="face-hint">请正对镜头，光线充足，单人入镜</view>
+      </block>
+    </view>
+
+    <!-- Submit button -->
+    <button class="btn-submit" loading="{{loading}}" bindtap="onSubmit" disabled="{{step === 'done'}}">
+      {{ step === 'done' ? '已完成' : (loading ? '签到中...' : '确认签到') }}
+    </button>
+
+    <!-- Result -->
+    <view wx:if="{{result}}" class="result-card {{ result.ok ? 'result-ok' : 'result-fail' }}">
+      <view class="result-top">
+        <view class="result-icon"><view wx:if="{{result.ok}}" class="icon-check"></view><view wx:else class="icon-cross"></view></view>
+        <view class="result-msg">{{ result.msg }}</view>
+      </view>
+      <view class="result-detail" wx:if="{{result.data}}">
+        <view wx:if="{{result.data.face_similarity}}" class="result-row">人脸相似度：{{ result.data.face_similarity }}%</view>
+        <view wx:if="{{result.data.distance !== null && result.data.distance !== undefined}}" class="result-row">距离围栏：{{ result.data.distance }} 米</view>
+        <view wx:if="{{result.data.checkin_time}}" class="result-row">签到时间：{{ result.data.checkin_time }}</view>
+      </view>
+      <button class="btn-back" wx:if="{{result.ok}}" bindtap="goBack">返回</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,35 @@
+meta {
+  name: 任务详情含统计
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/task/view
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{teacherToken}}
+}
+
+body:json {
+  {
+    "id": {{taskId}}
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.code: eq 0
+}
+
+tests {
+  test("详情含签到统计字段", function() {
+    expect(res.body.code).to.equal(0);
+    expect(res.body.data).to.have.property("checked_count");
+    expect(res.body.data).to.have.property("late_count");
+    expect(res.body.data).to.have.property("record_total");
+  });
+}

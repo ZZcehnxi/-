@@ -1,0 +1,36 @@
+<view class="page">
+  <!-- Back button -->
+  <view class="back-btn" bindtap="goBack">←</view>
+
+  <view class="header-bg">
+    <view class="header-icon"><view class="icon-file"></view></view>
+    <view class="header-title">请假申请</view>
+    <view class="header-task" wx:if="{{taskTitle}}">任务：{{ taskTitle }}</view>
+  </view>
+
+  <view class="content-area">
+    <view class="card">
+      <view class="card-label">请假原因 <text class="required">*</text></view>
+      <textarea class="form-textarea" placeholder="请详细说明请假原因..." placeholder-style="color:#A0B8B6" maxlength="200" value="{{reason}}" bindinput="onReasonInput" />
+      <view class="form-count">{{ reason.length }}/200</view>
+    </view>
+
+    <button class="btn-submit" loading="{{loading}}" bindtap="onSubmit">提交申请</button>
+  </view>
+
+  <!-- Bottom bar -->
+  <view class="bottom-bar">
+    <view class="bottom-item" bindtap="goClassJoin">
+      <view class="bottom-icon"><view class="icon-school"></view></view>
+      <view class="bottom-text">加入班级</view>
+    </view>
+    <view class="bottom-item" bindtap="goAppealList">
+      <view class="bottom-icon"><view class="icon-file"></view></view>
+      <view class="bottom-text">请假</view>
+    </view>
+    <view class="bottom-item" bindtap="goHome">
+      <view class="bottom-icon"><view class="icon-home"></view></view>
+      <view class="bottom-text">首页</view>
+    </view>
+  </view>
+</view>

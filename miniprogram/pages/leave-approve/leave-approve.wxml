@@ -1,0 +1,88 @@
+<view class="page">
+  <!-- 返回键 -->
+  <view class="back-btn" bindtap="goBack">←</view>
+
+  <!-- Tab 切换：请假 / 申诉 -->
+  <view class="tab-bar">
+    <view class="tab-item {{currentTab === 'leave' ? 'tab-active' : ''}}" bindtap="switchTab" data-tab="leave">
+      <text>提前请假</text>
+      <view wx:if="{{pendingCount > 0 && currentTab === 'leave'}}" class="tab-badge">{{pendingCount}}</view>
+    </view>
+    <view class="tab-item {{currentTab === 'appeal' ? 'tab-active' : ''}}" bindtap="switchTab" data-tab="appeal">
+      <text>事后申诉</text>
+    </view>
+  </view>
+
+  <!-- 状态筛选 -->
+  <view class="status-bar">
+    <view class="status-chip {{statusFilter === 'pending' ? 'status-on' : ''}}" bindtap="switchStatus" data-status="pending">待审核</view>
+    <view class="status-chip {{statusFilter === 'approved' ? 'status-on' : ''}}" bindtap="switchStatus" data-status="approved">已通过</view>
+    <view class="status-chip {{statusFilter === 'rejected' ? 'status-on' : ''}}" bindtap="switchStatus" data-status="rejected">已驳回</view>
+    <view class="status-chip {{statusFilter === 'all' ? 'status-on' : ''}}" bindtap="switchStatus" data-status="all">全部</view>
+  </view>
+
+  <!-- 列表 -->
+  <view wx:if="{{filteredList.length > 0}}" class="list-area">
+    <view class="item-card" wx:for="{{filteredList}}" wx:key="id">
+      <view class="item-header">
+        <text class="item-name">{{item.student_name || '学生'}}</text>
+        <view class="tag tag-{{item.status === 'pending' ? 'warning' : item.status === 'approved' ? 'success' : 'danger'}}">
+          {{item.status === 'pending' ? '待审核' : item.status === 'approved' ? '已通过' : '已驳回'}}
+        </view>
+      </view>
+
+      <!-- 请假信息 -->
+      <view wx:if="{{currentTab === 'leave'}}" class="item-info">
+        <text class="info-line">📅 {{item.start_time || '-'}} ~ {{item.end_time || '-'}}</text>
+        <text class="info-line">💬 {{item.reason || '无理由'}}</text>
+      </view>
+
+      <!-- 申诉信息 -->
+      <view wx:else class="item-info">
+        <text class="info-line">📋 {{item.type === 'appeal' ? '申诉' : '请假'}}{{item.biz_type === 'face_update' ? '（人脸修改）' : ''}}</text>
+        <text class="info-line">🔗 任务ID: {{item.task_id || '-'}}</text>
+        <text class="info-line">💬 {{item.reason || '无理由'}}</text>
+      </view>
+
+      <text class="item-time">提交于 {{item.created_at || '-'}}</text>
+
+      <!-- 已审核显示意见 -->
+      <view wx:if="{{item.status !== 'pending' && item.review_note}}" class="review-note">
+        <text class="note-label">审核意见:</text>
+        <text class="note-text">{{item.review_note}}</text>
+      </view>
+
+      <!-- 操作按钮 -->
+      <view wx:if="{{item.status === 'pending'}}" class="item-actions">
+        <view class="btn-approve" bindtap="approve" data-id="{{item.id}}" data-type="{{currentTab}}">
+          <text>✓ 通过</text>
+        </view>
+        <view class="btn-reject" bindtap="showRejectInput" data-id="{{item.id}}" data-type="{{currentTab}}">
+          <text>✕ 驳回</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:if="{{!loading && filteredList.length === 0}}" class="empty-area">
+    <text class="empty-icon">📋</text>
+    <text class="empty-text">{{statusFilter === 'pending' ? '暂无待审核申请' : '暂无记录'}}</text>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading-area">
+    <text class="text-muted">加载中...</text>
+  </view>
+</view>
+
+<!-- 驳回弹窗 -->
+<view wx:if="{{showRejectModal}}" class="modal-mask" bindtap="hideRejectModal">
+  <view class="modal-body" catchtap="preventBubble">
+    <view class="modal-title">驳回原因</view>
+    <textarea class="modal-textarea" placeholder="请填写驳回原因" value="{{rejectNote}}" bindinput="onRejectNoteInput" />
+    <view class="modal-actions">
+      <view class="modal-btn modal-cancel" bindtap="hideRejectModal">取消</view>
+      <view class="modal-btn modal-confirm" bindtap="confirmReject">确认驳回</view>
+    </view>
+  </view>
+</view>

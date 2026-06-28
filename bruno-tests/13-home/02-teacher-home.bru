@@ -1,0 +1,30 @@
+meta {
+  name: 教师首页数据
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/home/teacher
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{teacherToken}}
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 200
+  res.body.code: eq 0
+}
+
+tests {
+  test("教师首页返回成功", function() {
+    expect(res.body.code).to.equal(0);
+  });
+}

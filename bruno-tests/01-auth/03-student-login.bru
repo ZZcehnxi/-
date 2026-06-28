@@ -1,0 +1,37 @@
+meta {
+  name: 学生登录
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/auth/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "username": "student01",
+    "password": "123456"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.code: eq 0
+  res.body.data.user.role: eq student
+}
+
+script:post-response {
+  if (res.body.code === 0) {
+    bru.setEnvVar("studentToken", res.body.data.token);
+  }
+}
+
+tests {
+  test("学生登录成功", function() {
+    expect(res.body.code).to.equal(0);
+    expect(res.body.data.user.role).to.equal("student");
+  });
+}

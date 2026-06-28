@@ -1,0 +1,36 @@
+meta {
+  name: 学号格式错误应拒绝
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/auth/register
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "role": "student",
+    "username": "{{regUser}}_bad",
+    "password": "123456",
+    "name": "格式错误学生",
+    "student_id": "@@",
+    "class_name": "测试班",
+    "phone": "{{regPhone}}",
+    "code": "{{regCode}}"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.code: neq 0
+}
+
+tests {
+  test("学号格式错误被拒绝", function() {
+    expect(res.body.code).to.not.equal(0);
+    expect(res.body.message).to.include("学号");
+  });
+}

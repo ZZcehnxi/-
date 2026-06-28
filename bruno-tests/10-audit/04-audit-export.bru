@@ -1,0 +1,29 @@
+meta {
+  name: 审计日志导出
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/audit/export
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{adminToken}}
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("审计日志导出成功", function() {
+    expect(res.status).to.equal(200);
+  });
+}

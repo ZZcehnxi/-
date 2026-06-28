@@ -1,0 +1,32 @@
+meta {
+  name: 记住密码登录30天
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/auth/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "username": "admin",
+    "password": "admin123",
+    "remember": true
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.code: eq 0
+  res.body.data.expires_in: eq 2592000
+}
+
+tests {
+  test("记住密码返回30天有效期", function() {
+    expect(res.body.code).to.equal(0);
+    expect(res.body.data.expires_in).to.equal(2592000);
+  });
+}

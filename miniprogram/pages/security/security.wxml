@@ -1,0 +1,65 @@
+<view class="page">
+  <!-- 返回按钮 -->
+  <view class="back-btn" bindtap="goBack">←</view>
+
+  <!-- 页面标题 -->
+  <view class="header">
+    <view class="header-title">安全设置</view>
+    <view class="header-sub">管理您的账号安全选项</view>
+  </view>
+
+  <!-- 修改密码卡片 -->
+  <view class="card">
+    <view class="card-header">
+      <view class="card-icon">
+        <view class="icon-lock"></view>
+      </view>
+      <view class="card-title">修改密码</view>
+    </view>
+    <view class="card-body">
+      <view class="form-group">
+        <view class="form-label">原密码</view>
+        <input class="form-input {{focusOld ? 'input-focus' : ''}}"
+               type="text" password
+               placeholder="请输入原密码"
+               placeholder-style="color:#A0B8B6"
+               value="{{oldPassword}}"
+               bindinput="onOldPwdInput"
+               bindfocus="onFocusOld"
+               bindblur="onBlurOld"
+               adjust-position="{{false}}"
+               cursor-spacing="30" />
+      </view>
+      <view class="form-group">
+        <view class="form-label">新密码</view>
+        <input class="form-input {{focusNew ? 'input-focus' : ''}}"
+               type="text" password
+               placeholder="请输入新密码（至少6位）"
+               placeholder-style="color:#A0B8B6"
+               value="{{newPassword}}"
+               bindinput="onNewPwdInput"
+               bindfocus="onFocusNew"
+               bindblur="onBlurNew"
+               adjust-position="{{false}}"
+               cursor-spacing="30" />
+      </view>
+      <view class="form-group">
+        <view class="form-label">确认密码</view>
+        <input class="form-input {{focusConfirm ? 'input-focus' : ''}}"
+               type="text" password
+               placeholder="请再次输入新密码"
+               placeholder-style="color:#A0B8B6"
+               value="{{confirmPassword}}"
+               bindinput="onConfirmPwdInput"
+               bindfocus="onFocusConfirm"
+               bindblur="onBlurConfirm"
+               adjust-position="{{false}}"
+               cursor-spacing="30" />
+      </view>
+      <button class="btn-submit"
+              loading="{{saving}}"
+              disabled="{{saving}}"
+              bindtap="submitPassword">确认修改</button>
+    </view>
+  </view>
+</view>

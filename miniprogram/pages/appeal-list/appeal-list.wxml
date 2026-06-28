@@ -1,0 +1,80 @@
+<view class="page">
+  <view class="back-btn" bindtap="goBack">←</view>
+
+  <view class="header-bg">
+    <view class="header-title">我的请假</view>
+    <view class="header-sub">查看请假申请审批状态</view>
+  </view>
+
+  <view class="content-area">
+    <!-- Tab 切换 -->
+    <view class="tab-bar">
+      <view class="tab-item {{ activeTab === 'leave' ? 'tab-active' : '' }}" bindtap="switchTab" data-v="leave">提前请假</view>
+      <view class="tab-item {{ activeTab === 'appeal' ? 'tab-active' : '' }}" bindtap="switchTab" data-v="appeal">事后申诉</view>
+    </view>
+
+    <!-- 提前请假 -->
+    <block wx:if="{{ activeTab === 'leave' }}">
+      <view class="submit-btn" bindtap="goSubmitLeave">+ 提交提前请假</view>
+
+      <view wx:if="{{leaveList.length === 0 && !loading}}" class="empty">
+        <view class="empty-icon"><view class="icon-clipboard" style="width:48rpx;height:60rpx;"></view></view>
+        <view class="empty-text">暂无请假记录</view>
+      </view>
+
+      <view wx:for="{{leaveList}}" wx:key="id" class="leave-card">
+        <view class="leave-top">
+          <view class="leave-type">提前请假</view>
+          <view class="leave-status status-{{item.status}}">{{ item.status === 'pending' ? '待审核' : (item.status === 'approved' ? '已通过' : '已驳回') }}</view>
+        </view>
+        <view class="leave-time">{{ item.start_time }} ~ {{ item.end_time }}</view>
+        <view class="leave-reason">{{ item.reason }}</view>
+        <view class="leave-review" wx:if="{{item.review_note}}">
+          <view class="review-label">审核意见</view>
+          <view class="review-text">{{ item.review_note }}</view>
+        </view>
+      </view>
+    </block>
+
+    <!-- 事后申诉 -->
+    <block wx:if="{{ activeTab === 'appeal' }}">
+      <view wx:if="{{appealList.length === 0 && !loading}}" class="empty">
+        <view class="empty-icon"><view class="icon-clipboard" style="width:48rpx;height:60rpx;"></view></view>
+        <view class="empty-text">暂无申诉记录</view>
+      </view>
+
+      <view wx:for="{{appealList}}" wx:key="id" class="leave-card">
+        <view class="leave-top">
+          <view class="leave-type">{{ item.type === 'leave' ? '请假' : '申诉' }}</view>
+          <view class="leave-status status-{{item.status}}">{{ item.status === 'pending' ? '待审核' : (item.status === 'approved' ? '已通过' : '已驳回') }}</view>
+        </view>
+        <view class="leave-reason">{{ item.reason }}</view>
+        <view class="leave-time">提交时间：{{ item.created_at }}</view>
+        <view class="leave-review" wx:if="{{item.review_note}}">
+          <view class="review-label">审核意见</view>
+          <view class="review-text">{{ item.review_note }}</view>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 底部导航 -->
+  <view class="bottom-bar">
+    <view class="bottom-item" bindtap="goHome">
+      <view class="bottom-icon"><view class="icon-home"></view></view>
+      <view class="bottom-text">首页</view>
+    </view>
+    <view class="bottom-item bottom-active" bindtap="goAppealList">
+      <view class="bottom-icon"><view class="icon-file"></view></view>
+      <view class="bottom-text">请假</view>
+    </view>
+    <view class="bottom-item" bindtap="goRecords">
+      <view class="bottom-icon"><view class="icon-chart"></view></view>
+      <view class="bottom-text">记录</view>
+    </view>
+    <view class="bottom-item" bindtap="goSettings">
+      <view class="bottom-icon"><view class="icon-gear"></view></view>
+      <view class="bottom-text">设置</view>
+    </view>
+  </view>
+</view>

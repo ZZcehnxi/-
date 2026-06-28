@@ -1,0 +1,45 @@
+<view class="container" wx:if="{{task}}">
+  <view class="card">
+    <view class="detail-title">{{ task.title }}</view>
+    <view class="detail-row">📚 课程：{{ task.course_name || '通用' }}</view>
+    <view class="detail-row">🔑 签到码：{{ task.allow_no_limit ? '无限制' : task.checkin_code }}</view>
+    <view class="detail-row">⏰ {{ task.start_time }} ~ {{ task.end_time }}</view>
+    <view class="detail-row">
+      状态：
+      <text class="tag {{ task.status === 'active' ? 'tag-green' : (task.status === 'pending' ? 'tag-blue' : 'tag-gray') }}">
+        {{ task.status === 'active' ? '进行中' : (task.status === 'pending' ? '未开始' : '已结束') }}
+      </text>
+    </view>
+  </view>
+
+  <!-- 统计 -->
+  <view class="stat-grid">
+    <view class="stat-cell"><view class="num" style="color:#18a058">{{ task.checked_count || 0 }}</view><view class="lbl">已签到</view></view>
+    <view class="stat-cell"><view class="num" style="color:#f0883a">{{ task.late_count || 0 }}</view><view class="lbl">迟到</view></view>
+    <view class="stat-cell"><view class="num">{{ task.record_total || 0 }}</view><view class="lbl">签到总数</view></view>
+  </view>
+
+  <!-- 签到名单 -->
+  <view class="section-title">签到名单</view>
+  <view wx:if="{{records.length === 0}}" class="empty"><text class="empty-icon">📋</text><text>暂无学生签到</text></view>
+  <view class="card" wx:else>
+    <view wx:for="{{records}}" wx:key="id" class="list-item">
+      <view>
+        <text class="stu-name">{{ item.student_name }}</text>
+        <text class="stu-no">{{ item.student_no || '' }}</text>
+      </view>
+      <view>
+        <text class="tag {{ item.status === 'checked' ? 'tag-green' : (item.status === 'late' ? 'tag-orange' : 'tag-red') }}">
+          {{ item.status === 'checked' ? '已签' : (item.status === 'late' ? '迟到' : '缺勤') }}
+        </text>
+        <text class="check-time">{{ item.checkin_time }}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作 -->
+  <view class="btn-row">
+    <button class="op-btn op-end" wx:if="{{ task.status === 'active' }}" bindtap="onEnd">强制结束</button>
+    <button class="op-btn op-del" bindtap="onDel">删除任务</button>
+  </view>
+</view>

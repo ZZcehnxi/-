@@ -1,0 +1,117 @@
+<view class="page">
+  <!-- 返回键 -->
+  <view class="back-btn" bindtap="goBack">←</view>
+
+  <!-- 顶部 -->
+  <view class="hero">
+    <view class="hero-top">
+      <view>
+        <view class="hero-title">文字打卡</view>
+        <view class="hero-sub">发布文字打卡任务，学生提交文字内容</view>
+      </view>
+      <view class="hero-btn" bindtap="showCreateForm">
+        <view class="hero-btn-icon">+</view>
+        <view class="hero-btn-text">新建</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 搜索栏 -->
+  <view class="search-card">
+    <view class="search-icon-wrap"><view class="icon-search"></view></view>
+    <input class="search-input" placeholder="搜索文字打卡任务" placeholder-style="color:#A0B8B6" value="{{keyword}}" bindinput="onSearch" />
+  </view>
+
+  <!-- 任务列表 -->
+  <view wx:if="{{filteredTasks.length > 0}}">
+    <view wx:for="{{filteredTasks}}" wx:key="id" class="task-card">
+      <view class="task-top">
+        <view class="task-title">{{item.title}}</view>
+        <view class="task-tag tag-{{item.status}}">{{ item.status === 'active' ? '进行中' : (item.status === 'ended' ? '已结束' : '未开始') }}</view>
+      </view>
+      <view wx:if="{{item.requirementPreview}}" class="task-requirement">{{ item.requirementPreview }}</view>
+      <view class="task-info">
+        <view class="task-info-item">⏰ {{ item.timeRange }}</view>
+        <view class="task-info-item" wx:if="{{item.classroom_names}}">🏫 {{ item.classroom_names }}</view>
+      </view>
+      <view class="task-stats" wx:if="{{item.status === 'active'}}">
+        <view class="ts-item ts-green">已签 {{ item.signed || 0 }}</view>
+        <view class="ts-item ts-red">未签 {{ item.unsigned || 0 }}</view>
+        <view class="ts-item ts-gray">共 {{ item.total || 0 }} 人</view>
+      </view>
+      <view class="task-actions">
+        <view class="task-action-btn btn-warn" wx:if="{{item.status === 'active'}}" catchtap="endTask" data-id="{{item.id}}" data-title="{{item.title}}">结束打卡</view>
+        <view class="task-action-btn" catchtap="viewDetail" data-id="{{item.id}}">查看明细</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 历史入口 -->
+  <view class="history-link" bindtap="goTextHistory">
+    <view class="history-icon"><view class="icon-clipboard"></view></view>
+    <view class="history-text">查看文字打卡历史</view>
+    <view class="history-arrow">›</view>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:if="{{!loading && filteredTasks.length === 0}}" class="empty-state">
+    <view class="empty-icon-wrap">
+      <view class="icon-clipboard"></view>
+    </view>
+    <view class="empty-title">暂无进行中的文字打卡</view>
+  </view>
+
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <view class="loading-text">加载中...</view>
+  </view>
+</view>
+
+<!-- 发布弹窗 -->
+<view wx:if="{{showForm}}" class="modal-mask" bindtap="hideForm">
+  <view class="modal-body" catchtap="preventBubble">
+    <view class="sheet-handle"></view>
+    <view class="modal-title">新建文字打卡</view>
+    <scroll-view scroll-y class="modal-scroll">
+      <view class="form-group">
+        <view class="form-label">打卡标题</view>
+        <input class="form-input" placeholder="如：第三节课文字打卡" placeholder-style="color:#A0B8B6" value="{{title}}" bindinput="onTitleInput" />
+      </view>
+      <view class="form-group">
+        <view class="form-label">打卡要求</view>
+        <textarea class="form-textarea" placeholder="请输入打卡要求（如：请用文字描述今天的学习内容）" placeholder-style="color:#A0B8B6" value="{{requirement}}" bindinput="onRequirementInput" maxlength="500" />
+        <view class="form-count">{{requirement.length}}/500</view>
+      </view>
+      <view class="form-group">
+        <view class="form-label">起止时间</view>
+        <view class="time-row">
+          <picker mode="date" value="{{startDate}}" bindchange="onStartDateChange">
+            <view class="time-pick">{{startDate || '选择日期'}}</view>
+          </picker>
+          <picker mode="time" value="{{startTime}}" bindchange="onStartTimeChange">
+            <view class="time-pick">{{startTime || '选择时间'}}</view>
+          </picker>
+        </view>
+        <view class="time-row" style="margin-top:12rpx;">
+          <picker mode="date" value="{{endDate}}" bindchange="onEndDateChange">
+            <view class="time-pick">{{endDate || '选择日期'}}</view>
+          </picker>
+          <picker mode="time" value="{{endTime}}" bindchange="onEndTimeChange">
+            <view class="time-pick">{{endTime || '选择时间'}}</view>
+          </picker>
+        </view>
+      </view>
+      <view class="form-group">
+        <view class="form-label">选择班级</view>
+        <view wx:if="{{classrooms.length === 0}}" style="font-size:24rpx;color:#A0B8B6;">暂无班级</view>
+        <view class="chip-wrap">
+          <view wx:for="{{classrooms}}" wx:key="id" class="chip {{item.isSelected ? 'chip-on' : ''}}" bindtap="toggleClassroom" data-id="{{item.id}}">{{item.name}}</view>
+        </view>
+      </view>
+    </scroll-view>
+    <view class="modal-actions">
+      <button class="btn-cancel" bindtap="hideForm">取消</button>
+      <button class="btn-confirm" bindtap="publish">{{publishing ? '发布中...' : '确认发布'}}</button>
+    </view>
+  </view>
+</view>

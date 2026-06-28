@@ -1,0 +1,37 @@
+meta {
+  name: 修改密码-成功
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/profile/changePassword
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{studentToken}}
+}
+
+body:json {
+  {
+    "old_password": "123456",
+    "new_password": "654321"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.code: eq 0
+}
+
+script:post-response {
+  // 改密后重新登录获取新 token
+}
+
+tests {
+  test("修改密码成功", function() {
+    expect(res.body.code).to.equal(0);
+  });
+}

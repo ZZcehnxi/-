@@ -1,0 +1,46 @@
+meta {
+  name: 新增用户
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/user/add
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{token}}
+}
+
+body:json {
+  {
+    "username": "bruno_test_user",
+    "password": "123456",
+    "name": "Bruno测试用户",
+    "role": "student",
+    "student_id": "BRUNO001",
+    "class_name": "测试班",
+    "phone": "13900008888"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.code: eq 0
+  res.body.data.id: isDefined
+}
+
+script:post-response {
+  if (res.body.code === 0) {
+    bru.setEnvVar("newUserId", res.body.data.id);
+  }
+}
+
+tests {
+  test("新增用户成功", function() {
+    expect(res.body.code).to.equal(0);
+    expect(res.body.data.username).to.equal("bruno_test_user");
+  });
+}

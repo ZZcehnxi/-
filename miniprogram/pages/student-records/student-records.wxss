@@ -1,0 +1,281 @@
+.page {
+  min-height: 100vh;
+  background: linear-gradient(to bottom, #FFFFFF 0%, #E8F8F5 20%, #B2EBE3 50%, #4ECDC4 100%);
+  padding-bottom: 140rpx;
+}
+
+/* Back button */
+.back-btn {
+  position: fixed;
+  top: calc(env(safe-area-inset-top) + 16rpx);
+  left: 20rpx;
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  background: rgba(255,255,255,.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  border: 1rpx solid rgba(255,255,255,.6);
+  box-shadow: 0 2rpx 16rpx rgba(0,0,0,.08);
+}
+
+/* Header */
+.header-bg {
+  padding: calc(env(safe-area-inset-top) + 100rpx) 32rpx 32rpx;
+  text-align: center;
+}
+.header-title { font-size: 38rpx; font-weight: 800; color: #264653; }
+.header-sub { font-size: 24rpx; color: #5A7D7C; margin-top: 8rpx; }
+
+/* Content area */
+.content-area { padding: 0 24rpx; position: relative; z-index: 2; }
+
+/* Filter */
+.filter-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255,255,255,.6);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 20rpx;
+  padding: 22rpx 28rpx;
+  margin-bottom: 16rpx;
+  border: 1rpx solid rgba(255,255,255,.5);
+}
+.filter-left { font-size: 28rpx; color: #26A69A; font-weight: 600; }
+.filter-arrow { font-size: 22rpx; color: #26A69A; transition: transform .2s; }
+.arrow-up { transform: rotate(180deg); }
+
+.filter-panel {
+  background: rgba(255,255,255,.6);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 20rpx;
+  padding: 20rpx 28rpx;
+  margin-bottom: 16rpx;
+  border: 1rpx solid rgba(255,255,255,.5);
+}
+.filter-row { display: flex; align-items: center; margin-bottom: 16rpx; }
+.filter-label { width: 100rpx; font-size: 26rpx; color: #5A7D7C; }
+.filter-input {
+  flex: 1;
+  height: 64rpx;
+  background: rgba(168,230,207,.2);
+  border-radius: 14rpx;
+  padding: 0 20rpx;
+  font-size: 26rpx;
+  color: #264653;
+}
+.filter-input.picker { line-height: 64rpx; color: #A0B8B6; }
+.filter-btns { display: flex; gap: 16rpx; margin-top: 8rpx; }
+.btn-reset {
+  flex: 1;
+  background: transparent;
+  color: #5A7D7C;
+  border: 2rpx solid rgba(38,166,154,.2);
+  border-radius: 14rpx;
+  font-size: 26rpx;
+  height: 64rpx;
+  line-height: 64rpx;
+}
+.btn-search {
+  flex: 1;
+  background: #26A69A;
+  color: #FFF;
+  border: none;
+  border-radius: 14rpx;
+  font-size: 26rpx;
+  height: 64rpx;
+  line-height: 64rpx;
+  box-shadow: 0 4rpx 20rpx rgba(38,166,154,.2);
+}
+
+/* Record card */
+.record-card {
+  display: flex;
+  align-items: center;
+  background: rgba(255,255,255,.6);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 20rpx;
+  padding: 24rpx 28rpx;
+  margin-bottom: 12rpx;
+  border: 1rpx solid rgba(255,255,255,.5);
+}
+.record-dot { width: 12rpx; height: 12rpx; border-radius: 50%; margin-right: 20rpx; flex-shrink: 0; }
+.dot-checked { background: #26A69A; }
+.dot-late { background: #D97706; }
+.dot-absent { background: #DC2626; }
+.dot-leave { background: #2563EB; }
+.record-body { flex: 1; }
+.record-top { display: flex; justify-content: space-between; align-items: center; }
+.record-title { font-size: 28rpx; font-weight: 600; color: #264653; }
+.record-tag { font-size: 20rpx; padding: 4rpx 14rpx; border-radius: 999rpx; font-weight: 600; }
+.tag-checked { background: rgba(38,166,154,.15); color: #26A69A; }
+.tag-late { background: rgba(217,119,6,.15); color: #D97706; }
+.tag-absent { background: rgba(220,38,38,.15); color: #DC2626; }
+.tag-leave { background: rgba(37,99,235,.15); color: #2563EB; }
+.record-sub { display: flex; justify-content: space-between; margin-top: 8rpx; }
+.record-course { font-size: 22rpx; color: #A0B8B6; }
+.record-time { font-size: 22rpx; color: #A0B8B6; }
+
+/* Empty state */
+.empty { text-align: center; padding: 120rpx 0; }
+.empty-icon { font-size: 80rpx; margin-bottom: 20rpx; }
+.empty-text { font-size: 28rpx; color: #A0B8B6; }
+
+/* Bottom bar */
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-around;
+  background: rgba(255,255,255,.7);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  padding: 20rpx 0 40rpx;
+  box-shadow: 0 -4rpx 20rpx rgba(0,0,0,.06);
+  border-radius: 32rpx 32rpx 0 0;
+  z-index: 10;
+}
+.bottom-item { text-align: center; flex: 1; }
+.bottom-icon {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 20rpx;
+  margin: 0 auto 8rpx;
+  background: rgba(168,230,207,.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+}
+.bottom-text { font-size: 22rpx; color: #264653; font-weight: 500; }
+.bottom-active .bottom-icon {
+  background: rgba(38,166,154,.15);
+}
+.bottom-active .bottom-text {
+  color: #26A69A;
+  font-weight: 600;
+}
+
+/* ========== IconPark 线性图标 ========== */
+
+/* 漏斗/筛选 */
+.icon-filter {
+  width: 24rpx; height: 20rpx; position: relative;
+}
+.icon-filter::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0;
+  height: 3rpx; background: currentColor; border-radius: 2rpx;
+}
+.icon-filter::after {
+  content: ''; position: absolute; top: 6rpx; left: 50%; transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 12rpx solid transparent; border-right: 12rpx solid transparent;
+  border-top: 10rpx solid currentColor;
+}
+
+/* 剪贴板 */
+.icon-clipboard {
+  width: 24rpx; height: 30rpx; border: 3rpx solid currentColor;
+  border-radius: 4rpx; position: relative;
+}
+.icon-clipboard::before {
+  content: ''; position: absolute; top: -4rpx; left: 50%; transform: translateX(-50%);
+  width: 12rpx; height: 8rpx; border: 3rpx solid currentColor;
+  border-bottom: none; border-radius: 4rpx 4rpx 0 0;
+}
+
+/* 文件 */
+.icon-file {
+  width: 28rpx; height: 32rpx; border: 3rpx solid currentColor;
+  border-radius: 4rpx; position: relative;
+}
+.icon-file::before {
+  content: ''; position: absolute; top: 8rpx; left: 5rpx;
+  width: 14rpx; height: 3rpx; background: currentColor; border-radius: 2rpx;
+}
+.icon-file::after {
+  content: ''; position: absolute; top: 16rpx; left: 5rpx;
+  width: 10rpx; height: 3rpx; background: currentColor; border-radius: 2rpx;
+}
+
+/* 时钟 */
+.icon-clock {
+  width: 28rpx; height: 28rpx; border: 3rpx solid currentColor;
+  border-radius: 50%; position: relative;
+}
+.icon-clock::before {
+  content: ''; position: absolute; top: 6rpx; left: 50%; transform: translateX(-50%);
+  width: 3rpx; height: 10rpx; background: currentColor; border-radius: 2rpx;
+}
+.icon-clock::after {
+  content: ''; position: absolute; top: 50%; left: 50%;
+  width: 8rpx; height: 3rpx; background: currentColor;
+  transform: translate(-50%,-50%); border-radius: 2rpx;
+}
+
+/* 学校建筑 */
+.icon-school {
+  width: 32rpx; height: 28rpx; position: relative;
+}
+.icon-school::before {
+  content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 28rpx; height: 18rpx; border: 3rpx solid currentColor;
+  border-top: none; border-radius: 0 0 4rpx 4rpx;
+}
+.icon-school::after {
+  content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 18rpx solid transparent; border-right: 18rpx solid transparent;
+  border-bottom: 14rpx solid currentColor;
+}
+
+/* 柱状图 */
+.icon-chart {
+  width: 32rpx; height: 28rpx; position: relative;
+}
+.icon-chart::before {
+  content: ''; position: absolute; bottom: 0; left: 2rpx;
+  width: 6rpx; height: 12rpx; background: currentColor; border-radius: 2rpx;
+}
+.icon-chart::after {
+  content: ''; position: absolute; bottom: 0; right: 2rpx;
+  width: 6rpx; height: 22rpx; background: currentColor; border-radius: 2rpx;
+}
+
+/* 首页 */
+.icon-home {
+  width: 28rpx; height: 26rpx; position: relative;
+}
+.icon-home::before {
+  content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 16rpx solid transparent; border-right: 16rpx solid transparent;
+  border-bottom: 12rpx solid currentColor;
+}
+.icon-home::after {
+  content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 20rpx; height: 14rpx; border: 3rpx solid currentColor;
+  border-top: none; border-radius: 0 0 4rpx 4rpx;
+}
+
+/* 齿轮 */
+.icon-gear {
+  width: 32rpx; height: 32rpx; border: 3rpx solid currentColor; border-radius: 50%;
+  position: relative;
+}
+.icon-gear::after {
+  content: ''; position: absolute; top: 50%; left: 50%;
+  width: 10rpx; height: 10rpx; border-radius: 50%; background: currentColor;
+  transform: translate(-50%,-50%);
+}
+

@@ -1,0 +1,36 @@
+meta {
+  name: 平台总览统计
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/stats/overview
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{token}}
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 200
+  res.body.code: eq 0
+}
+
+tests {
+  test("总览含全部统计字段", function() {
+    expect(res.body.code).to.equal(0);
+    const d = res.body.data;
+    expect(d).to.have.property("total_users");
+    expect(d).to.have.property("total_students");
+    expect(d).to.have.property("total_teachers");
+    expect(d).to.have.property("total_tasks");
+    expect(d).to.have.property("checkin_rate");
+  });
+}

@@ -1,0 +1,32 @@
+meta {
+  name: 文字打卡任务统计
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/task/realtimeStats
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{teacherToken}}
+}
+
+body:json {
+  {
+    "id": {{textTaskId}}
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.code: eq 0
+}
+
+tests {
+  test("获取文字打卡统计成功", function() {
+    expect(res.body.code).to.equal(0);
+  });
+}

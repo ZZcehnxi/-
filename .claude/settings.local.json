@@ -1,0 +1,48 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -c ' *)",
+      "Bash(python -c ' *)",
+      "Bash(python3 *)",
+      "Bash(python *)",
+      "Bash(go mod *)",
+      "Read(//c/Program Files/Go/bin/**)",
+      "Read(//c/Go/bin/**)",
+      "Bash(go version *)",
+      "Bash(winget install *)",
+      "Bash(ls \"C:/Program Files/Go/bin/go.exe\" 2>&1 || ls \"C:/Go/bin/go.exe\" 2>&1 || ls \"$HOME/go/bin/go.exe\" 2>&1 || ls \"/c/Program Files/Go/bin/go.exe\" 2>&1)",
+      "Read(//c/Users/LAN/go/bin/**)",
+      "Bash(reg query *)",
+      "Bash(rm -rf \"$HOME/AppData/Local/Temp/WinGet/GoLang.Go.1.26.4\" 2>/dev/null; winget install -e --id GoLang.Go --silent --accept-source-agreements --accept-package-agreements --force 2>&1)",
+      "Bash(uv --version)",
+      "Bash(pip --version)",
+      "Bash(pip install *)",
+      "Bash(rm -rf cmd internal go.mod go.sum bin)",
+      "Bash(rm -f Makefile README.md .gitignore)",
+      "Bash(uv init *)",
+      "Bash(uv sync *)",
+      "Bash(curl -s -X POST http://localhost:8080/api/v1/auth/register -H \"Content-Type: application/json\" -d '{\"role\":\"student\",\"username\":\"stu01\",\"password\":\"123456\",\"name\":\"张三\",\"student_id\":\"2024001\",\"class_name\":\"计算机科学2024\",\"phone\":\"13800000001\"}')",
+      "Bash(curl -s -X POST http://localhost:8080/api/v1/auth/register -H \"Content-Type: application/json\" -d '{\"role\":\"teacher\",\"username\":\"tch01\",\"password\":\"123456\",\"name\":\"李老师\",\"teacher_id\":\"T001\",\"department\":\"计算机系\",\"phone\":\"13800000002\"}')",
+      "Bash(curl -s -m 3 http://192.168.232.167:8080/health)",
+      "Bash(ipconfig)",
+      "Bash(curl -s -m 3 http://127.0.0.1:8080/health)",
+      "Bash(break)",
+      "Bash(tail -50 /tmp/backend.log 2>/dev/null | grep -i \"error\\\\|exception\\\\|500\\\\|traceback\" | tail -20)",
+      "Read(//tmp/**)",
+      "Bash(PYTHONIOENCODING=utf-8 UV_PROJECT_ENVIRONMENT=D:/AI_Models/venv D:/AI_Models/venv/Scripts/python.exe -c ' *)",
+      "Bash(UV_PROJECT_ENVIRONMENT=\"D:/AI_Models/venv\" \"D:/AI_Models/venv/Scripts/python.exe\" -)",
+      "Bash(PYTHONIOENV=utf-8 UV_PROJECT_ENVIRONMENT=\"D:/AI_Models/venv\" \"D:/AI_Models/venv/Scripts/python.exe\" -)",
+      "Bash(sed -i '/staggerIn/,/ forwards/d' app.wxss)",
+      "Bash(sed -i '/fadeInUp/,/ forwards/d' app.wxss)",
+      "Bash(sed -i '/scaleIn/,/ forwards/d' app.wxss)",
+      "Bash(sed -i '/slideInRight/,/ forwards/d' app.wxss)",
+      "Bash(sed -i '/anim-stagger/d' app.wxss)",
+      "Bash(curl -s -X POST http://127.0.0.1:8080/user/list -H 'Content-Type: application/json' -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjo2LCJ1c2VybmFtZSI6ImFkbWluIiwicm9sZSI6ImFkbWluIiwidHYiOjAsImV4cCI6MTc4MzIyMjIyOSwiaWF0IjoxNzgyNjE3NDI5fQ.fRZGn0_cItCf1LsgAuOCT3cMq9L8J7Wm8XXEZay190w' -d '{\"role\":\"teacher\",\"page\":1,\"page_size\":10}')",
+      "Bash(curl -s -X POST http://127.0.0.1:8080/auth/login -H 'Content-Type: application/json' -d '{\"username\":\"teacher02\",\"password\":\"123456\"}')",
+      "Bash(bru run *)"
+    ],
+    "additionalDirectories": [
+      "C:\\Users\\LAN\\AppData\\Local\\Temp\\WinGet\\GoLang.Go.1.26.4"
+    ]
+  }
+}

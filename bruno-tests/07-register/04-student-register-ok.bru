@@ -1,0 +1,40 @@
+meta {
+  name: 学生正确注册
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/auth/register
+  body: json
+  auth: none
+}
+
+script:pre-request {
+  bru.setVar("okSid", "8" + Date.now().toString().slice(-7));
+}
+
+body:json {
+  {
+    "role": "student",
+    "username": "{{regUser}}_ok",
+    "password": "123456",
+    "name": "Bruno学生",
+    "student_id": "{{okSid}}",
+    "class_name": "测试班",
+    "phone": "{{regPhone}}",
+    "code": "{{regCode}}"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.code: eq 0
+}
+
+tests {
+  test("学生注册成功并分配student角色", function() {
+    expect(res.body.code).to.equal(0);
+    expect(res.body.data.role).to.equal("student");
+  });
+}

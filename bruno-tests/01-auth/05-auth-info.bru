@@ -1,0 +1,32 @@
+meta {
+  name: 获取当前用户
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/auth/info
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{token}}
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 200
+  res.body.code: eq 0
+  res.body.data.username: eq admin
+}
+
+tests {
+  test("返回当前登录用户信息", function() {
+    expect(res.body.code).to.equal(0);
+    expect(res.body.data.username).to.equal("admin");
+  });
+}

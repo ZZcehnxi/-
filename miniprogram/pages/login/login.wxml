@@ -1,0 +1,41 @@
+<view class="page">
+  <view class="bg-layer"></view>
+
+  <view class="content">
+    <!-- 标题 -->
+    <view class="title-area">
+      <view class="brand-title">同勤</view>
+      <view class="brand-sub">智慧考勤管理系统</view>
+    </view>
+
+    <!-- 登录卡片 -->
+    <view class="glass-card">
+      <view class="card-title">账号登录</view>
+
+      <view class="input-wrap {{focusUser ? 'input-focus' : ''}}">
+        <view class="input-icon {{focusUser ? 'icon-active' : ''}}">
+          <view class="icon-user"></view>
+        </view>
+        <input class="input-field" placeholder="请输入账号" placeholder-style="color:#8899A6"
+               value="{{username}}" bindinput="onInput" data-k="username"
+               bindfocus="onFocusUser" bindblur="onBlurUser" />
+      </view>
+
+      <view class="input-wrap {{focusPwd ? 'input-focus' : ''}}">
+        <view class="input-icon {{focusPwd ? 'icon-active' : ''}}">
+          <view class="icon-lock"></view>
+        </view>
+        <input class="input-field" type="text" password placeholder="请输入密码" placeholder-style="color:#8899A6"
+               value="{{password}}" bindinput="onInput" data-k="password"
+               bindfocus="onFocusPwd" bindblur="onBlurPwd" />
+      </view>
+
+      <button class="btn-login" loading="{{loading}}" bindtap="onLogin">登 录</button>
+
+      <view class="login-footer">
+        <text class="footer-text">没有账号？</text>
+        <text class="footer-link" bindtap="goRegister">去注册</text>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,151 @@
+<view class="page">
+  <!-- 极光背景 -->
+  <view class="aurora-1"></view>
+  <view class="aurora-2"></view>
+
+  <!-- 返回键 -->
+  <view class="back-btn" bindtap="goBack">←</view>
+
+  <!-- ===== 未录入/已跳过：显示操作流程 ===== -->
+  <block wx:if="{{faceStatus !== 'locked'}}">
+    <!-- 顶部图标 -->
+    <view class="hero">
+      <view class="hero-ring">
+        <view class="hero-face"></view>
+      </view>
+      <view class="hero-title">人脸活体录入</view>
+      <view class="hero-sub">用于校园签到身份核验，防止代签</view>
+    </view>
+
+    <!-- 操作须知 -->
+    <view class="guide-card">
+      <view class="guide-title">操作须知</view>
+      <view class="guide-item">
+        <view class="guide-dot dot-green"></view>
+        <view class="guide-text">正对镜头，保持脸部清晰</view>
+      </view>
+      <view class="guide-item">
+        <view class="guide-dot dot-green"></view>
+        <view class="guide-text">光线充足，不要逆光</view>
+      </view>
+      <view class="guide-item">
+        <view class="guide-dot dot-green"></view>
+        <view class="guide-text">缓慢跟随提示做动作</view>
+      </view>
+      <view class="guide-item">
+        <view class="guide-dot dot-green"></view>
+        <view class="guide-text">不要遮挡五官</view>
+      </view>
+    </view>
+
+    <!-- 动作预览 -->
+    <view class="action-card">
+      <view class="action-title">需要完成的动作</view>
+      <view class="action-flow">
+        <view class="flow-step">
+          <view class="flow-icon fi-blink"></view>
+          <view class="flow-name">眨眼</view>
+        </view>
+        <view class="flow-arrow">→</view>
+        <view class="flow-step">
+          <view class="flow-icon fi-left"></view>
+          <view class="flow-name">左转头</view>
+        </view>
+        <view class="flow-arrow">→</view>
+        <view class="flow-step">
+          <view class="flow-icon fi-right"></view>
+          <view class="flow-name">右转头</view>
+        </view>
+        <view class="flow-arrow">→</view>
+        <view class="flow-step">
+          <view class="flow-icon fi-mouth"></view>
+          <view class="flow-name">张嘴</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 按钮区 -->
+    <view class="btn-area">
+      <button class="btn-start" bindtap="onStart">开始人脸录入</button>
+      <view class="btn-secondary" bindtap="onSkip">稍后跳过</view>
+      <view class="status-hint" wx:if="{{faceStatus === 'skipped'}}">
+        <view class="hint-dot"></view>
+        <text>你已跳过录入，可随时重新开始</text>
+      </view>
+    </view>
+  </block>
+
+  <!-- ===== 已录入：只读受控状态 ===== -->
+  <block wx:if="{{faceStatus === 'locked'}}">
+    <view class="locked-hero">
+      <!-- 头像 + 认证标签 -->
+      <view class="locked-avatar-wrap">
+        <view class="locked-avatar">{{ user.name[0] || '?' }}</view>
+        <view class="locked-badge">
+          <view class="badge-icon"></view>
+          <text>已认证</text>
+        </view>
+      </view>
+
+      <!-- 用户信息 -->
+      <view class="locked-name">{{ user.name || '-' }}</view>
+      <view class="locked-meta">{{ user.student_id || '' }}</view>
+
+      <!-- 安全提示 -->
+      <view class="locked-security">
+        <view class="security-icon"></view>
+        <text>人脸数据已加密存储，受系统保护</text>
+      </view>
+    </view>
+
+    <!-- 状态卡片 -->
+    <view class="locked-card">
+      <view class="locked-row">
+        <view class="locked-label">录入状态</view>
+        <view class="locked-value val-green">
+          <view class="dot-green"></view> 已录入
+        </view>
+      </view>
+      <view class="locked-divider"></view>
+      <view class="locked-row">
+        <view class="locked-label">安全等级</view>
+        <view class="locked-value">活体认证</view>
+      </view>
+      <view class="locked-divider"></view>
+      <view class="locked-row">
+        <view class="locked-label">数据状态</view>
+        <view class="locked-value">
+          <view class="shield-icon"></view> 受保护
+        </view>
+      </view>
+    </view>
+
+    <!-- 提示文案 -->
+    <view class="locked-tip">当前人脸已生效，如需更新请提交申请并经管理员审核。</view>
+
+    <!-- 操作按钮 -->
+    <view class="btn-area">
+      <button class="btn-reset-full" bindtap="onShowResetSheet">
+        <view class="btn-icon-warn"></view> 申请重置人脸
+      </button>
+      <view class="btn-secondary" bindtap="onSkip">跳过</view>
+    </view>
+  </block>
+
+  <!-- 底部弹窗 -->
+  <view class="sheet-mask" wx:if="{{showResetSheet}}" bindtap="onHideResetSheet"></view>
+  <view class="sheet {{showResetSheet ? 'sheet-show' : ''}}">
+    <view class="sheet-handle"></view>
+    <view class="sheet-title">申请重置人脸</view>
+    <view class="sheet-desc">检测到您已录入人脸，重新录入需管理员审批</view>
+    <view class="sheet-form">
+      <view class="sheet-label">申请理由</view>
+      <textarea class="sheet-textarea" placeholder="请输入申请理由（如：整容、受伤、照片差异大）" placeholder-style="color:#A0B8B6" maxlength="200" value="{{resetReason}}" bindinput="onResetReasonInput" />
+      <view class="sheet-count">{{ resetReason.length }}/200</view>
+    </view>
+    <view class="sheet-btns">
+      <button class="btn-cancel" bindtap="onHideResetSheet">取消</button>
+      <button class="btn-submit" loading="{{resetLoading}}" bindtap="onSubmitReset">提交申请</button>
+    </view>
+  </view>
+</view>

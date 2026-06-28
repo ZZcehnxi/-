@@ -1,0 +1,5 @@
+{
+  "navigationBarTitleText": "文字打卡记录",
+  "enablePullDownRefresh": true,
+  "navigationStyle": "custom"
+}

@@ -1,0 +1,129 @@
+<view class="page">
+  <!-- 返回键 -->
+  <view class="back-btn" bindtap="goBack">←</view>
+
+  <!-- 任务信息卡片 -->
+  <view class="info-card">
+    <view class="info-header">
+      <text class="info-title">{{task.title}}</text>
+      <view class="tag tag-{{task.statusType || 'default'}}">{{task.statusText || '未知'}}</view>
+    </view>
+    <view class="info-grid">
+      <view class="info-row">
+        <text class="info-label">签到方式</text>
+        <text class="info-value">{{task.methodText || '普通签到'}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">签到时间</text>
+        <text class="info-value">{{task.start_time}} ~ {{task.end_time}}</text>
+      </view>
+      <view wx:if="{{task.classroom_names}}" class="info-row">
+        <text class="info-label">适用班级</text>
+        <text class="info-value">{{task.classroom_names}}</text>
+      </view>
+      <!-- 签到密码 -->
+      <view wx:if="{{task.checkin_code}}" class="info-row password-row">
+        <text class="info-label">签到密码</text>
+        <view class="password-area">
+          <text class="password-value">{{showPassword ? task.checkin_code : passwordDots}}</text>
+          <view class="btn-toggle-pwd" bindtap="togglePassword">
+            <text class="pwd-eye">{{showPassword ? '🙈' : '👁️'}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    <!-- 密码提示 -->
+    <view wx:if="{{task.checkin_code}}" class="password-tip">
+      <text class="tip-icon">💡</text>
+      <text class="tip-text">将密码告诉学生，学生输入正确密码即可完成签到</text>
+    </view>
+  </view>
+
+  <!-- 统计概览 -->
+  <view class="stats-card">
+    <view class="stats-grid">
+      <view class="stats-item">
+        <view class="stats-num c-green">{{stats.checked || 0}}</view>
+        <view class="stats-label">已签到</view>
+      </view>
+      <view class="stats-item">
+        <view class="stats-num c-orange">{{stats.late || 0}}</view>
+        <view class="stats-label">迟到</view>
+      </view>
+      <view class="stats-item">
+        <view class="stats-num c-red">{{stats.absent || 0}}</view>
+        <view class="stats-label">缺勤</view>
+      </view>
+      <view class="stats-item">
+        <view class="stats-num c-blue">{{stats.leave || 0}}</view>
+        <view class="stats-label">请假</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 签到明细 -->
+  <view class="detail-card">
+    <view class="detail-title">签到明细</view>
+
+    <!-- 加载中 -->
+    <view wx:if="{{loading}}" class="loading-wrap">
+      <view class="loading-spinner"></view>
+      <view class="loading-text">加载中...</view>
+    </view>
+
+    <!-- 空状态 -->
+    <view wx:elif="{{students.length === 0}}" class="empty-state">
+      <view class="empty-icon-wrap">
+        <view class="icon-clipboard"></view>
+      </view>
+      <view class="empty-title">暂无学生签到数据</view>
+      <view class="empty-sub">该任务下还没有学生签到记录</view>
+    </view>
+
+    <!-- 学生列表 -->
+    <view wx:else class="student-list">
+      <view wx:for="{{students}}" wx:key="student_id" class="student-row">
+        <view class="student-left">
+          <view class="student-avatar">{{ item.name[0] || '?' }}</view>
+          <view class="student-info">
+            <view class="student-name">{{ item.name }}</view>
+            <view class="student-sno">{{ item.student_no || item.student_id }}</view>
+          </view>
+        </view>
+        <view class="student-right">
+          <view class="record-tag tag-{{item.statusType || 'default'}}">{{ item.statusText || '未知' }}</view>
+          <view class="record-time">{{ item.checkin_time || '-' }}</view>
+          <!-- 文字打卡：查看内容 -->
+          <view wx:if="{{task.checkin_method === 'text' && item.status === 'checked'}}" class="btn-view-text" bindtap="viewText" data-name="{{item.name}}" data-text="{{item.text_content || item.note || ''}}">查看</view>
+          <!-- 已补签：可撤销 -->
+          <view wx:elif="{{item.status === 'manual'}}" class="btn-revoke" bindtap="revokeRecord" data-record-id="{{item.id}}" data-name="{{item.name}}">撤销</view>
+          <!-- 补签 -->
+          <view wx:elif="{{item.status === 'absent'}}" class="btn-mark" bindtap="markStudent" data-student-id="{{item.student_id}}" data-name="{{item.name}}">补签</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 文字内容弹窗 -->
+  <view wx:if="{{showTextModal}}" class="modal-mask" bindtap="hideTextModal">
+    <view class="modal-body" catchtap="preventBubble">
+      <view class="sheet-handle"></view>
+      <view class="modal-title">{{selectedStudent}} 的打卡内容</view>
+      <scroll-view scroll-y class="modal-content">
+        <text class="text-content">{{selectedText}}</text>
+      </scroll-view>
+    </view>
+  </view>
+
+  <!-- 底部操作 -->
+  <view class="bottom-actions">
+    <view class="action-btn action-outline" bindtap="exportTask">
+      <view class="action-icon-sm">📥</view>
+      <view class="action-text-sm">导出明细</view>
+    </view>
+    <view class="action-btn action-primary" bindtap="remindUnsigned">
+      <view class="action-icon-sm">🔔</view>
+      <view class="action-text-sm">一键提醒未签</view>
+    </view>
+  </view>
+</view>

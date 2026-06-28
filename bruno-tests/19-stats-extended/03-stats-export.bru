@@ -1,0 +1,29 @@
+meta {
+  name: 导出统计
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/stats/export
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{adminToken}}
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("导出统计成功", function() {
+    expect(res.status).to.equal(200);
+  });
+}

@@ -1,0 +1,57 @@
+meta {
+  name: 创建文字打卡任务
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/task/add
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{teacherToken}}
+}
+
+script:pre-request {
+  function fmt(d) {
+    const p = (n) => String(n).padStart(2, "0");
+    return d.getFullYear() + "-" + p(d.getMonth()+1) + "-" + p(d.getDate())
+      + " " + p(d.getHours()) + ":" + p(d.getMinutes()) + ":00";
+  }
+  const now = new Date();
+  // 开始=当前分钟整点（立即生效），结束+2h
+  bru.setVar("textTaskStart", fmt(new Date(now.getTime() - now.getSeconds()*1000)));
+  bru.setVar("textTaskEnd", fmt(new Date(now.getTime() + 7200000)));
+}
+
+body:json {
+  {
+    "title": "Bruno文字打卡测试",
+    "type": "single",
+    "checkin_method": "text",
+    "checkin_requirement": "请描述今天的学习内容",
+    "start_time": "{{textTaskStart}}",
+    "end_time": "{{textTaskEnd}}"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.code: eq 0
+  res.body.data.id: isDefined
+}
+
+script:post-response {
+  if (res.body.code === 0) {
+    bru.setEnvVar("textTaskId", res.body.data.id);
+  }
+}
+
+tests {
+  test("创建文字打卡任务成功", function() {
+    expect(res.body.code).to.equal(0);
+    expect(res.body.data).to.have.property("id");
+  });
+}

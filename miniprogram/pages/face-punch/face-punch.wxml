@@ -1,0 +1,140 @@
+<view class="page">
+  <!-- 顶部引导 -->
+  <view class="hero">
+    <view class="hero-title">人脸打卡</view>
+    <view class="hero-sub">用于小程序端人脸识别测试：录入人脸、选择场景、定位/人脸打卡</view>
+  </view>
+
+  <!-- 状态卡 -->
+  <view class="card status-card">
+    <view class="status-item">
+      <view class="status-dot {{ hasFace ? 'dot-ok' : 'dot-warn' }}"></view>
+      <view class="status-info">
+        <view class="status-title">{{ hasFace ? '已录入人脸' : '尚未录入人脸' }}</view>
+        <view class="status-sub">{{ hasFace ? '可直接做人脸相关打卡测试' : '请先拍照录入人脸' }}</view>
+      </view>
+      <view class="status-tag {{ hasFace ? 'tag-ok' : 'tag-warn' }}">{{ hasFace ? 'READY' : 'INIT' }}</view>
+    </view>
+    <view class="divider"></view>
+    <view class="status-item">
+      <view class="status-dot {{ lat ? 'dot-ok' : 'dot-warn' }}"></view>
+      <view class="status-info">
+        <view class="status-title">当前定位</view>
+        <view class="status-sub">{{ locText || '未获取到定位' }}</view>
+      </view>
+      <view class="link" bindtap="refreshLocation">刷新</view>
+    </view>
+  </view>
+
+  <!-- 场景选择 -->
+  <view class="card">
+    <view class="section-title">打卡场景</view>
+    <view class="grid-tabs">
+      <view
+        class="grid-tab {{ scene === item.key ? 'active' : '' }}"
+        wx:for="{{scenes}}" wx:key="key"
+        bindtap="selectScene" data-key="{{item.key}}">
+        {{ item.name }}
+      </view>
+    </view>
+  </view>
+
+  <!-- 打卡方式 -->
+  <view class="card">
+    <view class="section-title">打卡方式</view>
+    <view class="mode-list">
+      <view
+        class="mode-item {{ mode === item.key ? 'active' : '' }}"
+        wx:for="{{modes}}" wx:key="key"
+        bindtap="selectMode" data-key="{{item.key}}">
+        <view class="mode-left">
+          <view class="mode-name">{{ item.name }}</view>
+          <view class="mode-tip">{{ item.tip }}</view>
+        </view>
+        <view class="mode-check">{{ mode === item.key ? '已选' : '选择' }}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 人脸采集 -->
+  <view class="card" wx:if="{{ mode !== 'gps' }}">
+    <view class="section-title">人脸采集</view>
+    <view class="face-area" bindtap="previewImage">
+      <image wx:if="{{photoPath}}" src="{{photoPath}}" mode="aspectFill" class="face-img" />
+      <view wx:else class="face-empty">
+        <view class="face-icon">🧑📷</view>
+        <view class="face-text">建议正脸、光线充足、单人入镜</view>
+      </view>
+    </view>
+
+    <view class="photo-actions">
+      <button class="btn btn-light" bindtap="takePhoto">拍照</button>
+      <button class="btn btn-light" bindtap="chooseFromAlbum">相册</button>
+      <button class="btn btn-ghost" bindtap="clearPhoto" wx:if="{{photoPath}}">清除</button>
+    </view>
+  </view>
+
+  <!-- 仅定位提示 -->
+  <view class="card tip-card" wx:if="{{ mode === 'gps' }}">
+    <view class="tip-title">当前为仅定位模式</view>
+    <view class="tip-desc">不会校验人脸，仅根据 GPS 判断是否在打卡范围内</view>
+  </view>
+
+  <!-- 实习日志 -->
+  <view class="card" wx:if="{{scene === 'intern'}}">
+    <view class="section-title">实习日志（选填）</view>
+    <textarea class="text-area" placeholder="输入测试备注..." value="{{logText}}" bindinput="onLogInput" />
+  </view>
+
+  <!-- 操作区 -->
+  <view class="card action-card">
+    <view class="action-row" wx:if="{{ mode !== 'gps' }}">
+      <button class="btn btn-outline" bindtap="enrollFace" loading="{{enrolling}}" disabled="{{!photoPath}}">
+        {{ hasFace ? '重新录入人脸' : '录入人脸' }}
+      </button>
+      <view class="action-sub">首次测试建议先完成录入</view>
+    </view>
+    <view class="action-row">
+      <button class="btn btn-primary" bindtap="doPunch" loading="{{punching}}">
+        {{ mode === 'gps' ? '定位打卡' : (mode === 'face' ? '人脸打卡' : '定位 + 人脸打卡') }}
+      </button>
+      <view class="action-sub">可根据不同模式重复测试</view>
+    </view>
+  </view>
+
+  <!-- 结果卡 -->
+  <view class="card result-card {{ result.ok ? 'result-ok' : 'result-fail' }}" wx:if="{{result}}">
+    <view class="result-top">
+      <view class="result-status">{{ result.ok ? '打卡成功' : '打卡失败' }}</view>
+      <view class="result-tags">
+        <view class="mini-tag">{{ result.scene }}</view>
+        <view class="mini-tag">{{ result.mode }}</view>
+      </view>
+    </view>
+    <view class="result-msg">{{ result.msg }}</view>
+    <view class="result-kv" wx:if="{{ result.distance != null }}">距围栏中心：{{ result.distance }} 米</view>
+    <view class="result-kv" wx:if="{{ result.similarity != null }}">人脸相似度：{{ result.similarity }}%</view>
+  </view>
+
+  <!-- 最近打卡 -->
+  <view class="card">
+    <view class="section-title-row">
+      <view class="section-title">最近打卡记录</view>
+      <view class="link" bindtap="goHistory">全部记录 ></view>
+    </view>
+
+    <view class="empty" wx:if="{{ punchHistory.length === 0 }}">暂无记录</view>
+
+    <view class="history-item" wx:for="{{punchHistory}}" wx:key="id">
+      <view class="history-left">
+        <view class="history-title">{{ item.scene }}</view>
+        <view class="history-time">{{ item.time }}</view>
+      </view>
+      <view class="history-right">
+        <view class="status-pill {{ item.success ? 'pill-ok' : 'pill-fail' }}">{{ item.success ? '成功' : '失败' }}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="footer">后端支持：punch / geofence / face 模块</view>
+</view>

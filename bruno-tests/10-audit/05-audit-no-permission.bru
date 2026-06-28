@@ -1,0 +1,33 @@
+meta {
+  name: 学生无权限访问审计
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/audit/list
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{studentToken}}
+}
+
+body:json {
+  {
+    "page": 1,
+    "page_size": 10
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.code: neq 0
+}
+
+tests {
+  test("学生无权限访问审计日志", function() {
+    expect(res.body.code).to.not.equal(0);
+  });
+}

@@ -1,0 +1,24 @@
+<view class="page">
+  <view class="success-icon">🎉</view>
+  <view class="success-title">人脸录入成功</view>
+  <view class="success-sub">你已完成动态活体人脸录入，后续签到可使用更安全的活体核验方式。</view>
+
+  <view class="info-card">
+    <view class="info-row">
+      <view class="info-label">录入方式</view>
+      <view class="info-value">动态活体</view>
+    </view>
+    <view class="info-row">
+      <view class="info-label">验证动作</view>
+      <view class="info-value">眨眼、转头、张嘴</view>
+    </view>
+    <view class="info-row">
+      <view class="info-label">安全等级</view>
+      <view class="info-value value-high">高</view>
+    </view>
+  </view>
+
+  <view class="btn-area">
+    <button class="btn-home" bindtap="goHome">返回首页</button>
+  </view>
+</view>

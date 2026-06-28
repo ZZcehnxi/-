@@ -1,0 +1,32 @@
+meta {
+  name: 结束文字打卡任务
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/task/end
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{teacherToken}}
+}
+
+body:json {
+  {
+    "id": {{textTaskId}}
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.code: eq 0
+}
+
+tests {
+  test("结束文字打卡任务成功", function() {
+    expect(res.body.code).to.equal(0);
+  });
+}

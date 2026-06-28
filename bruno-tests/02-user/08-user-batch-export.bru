@@ -1,0 +1,32 @@
+meta {
+  name: 批量导出CSV
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/user/batchExport
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{token}}
+}
+
+body:json {
+  {
+    "ids": [{{newUserId}}]
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("导出CSV含表头", function() {
+    expect(res.body).to.include("username");
+    expect(res.body).to.include("bruno_test_user");
+  });
+}

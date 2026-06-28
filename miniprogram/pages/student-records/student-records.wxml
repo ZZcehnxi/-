@@ -1,0 +1,81 @@
+<view class="page">
+  <!-- Back button -->
+  <view class="back-btn" bindtap="goBack">←</view>
+
+  <!-- Header -->
+  <view class="header-bg">
+    <view class="header-title">签到记录</view>
+    <view class="header-sub">查看历史签到数据</view>
+  </view>
+
+  <view class="content-area">
+    <!-- Filter -->
+    <view class="filter-card" bindtap="toggleFilter">
+      <view class="filter-left"><view class="icon-filter" style="display:inline-block;vertical-align:middle;margin-right:8rpx;"></view>筛选条件</view>
+      <view class="filter-arrow {{showFilter ? 'arrow-up' : ''}}">▼</view>
+    </view>
+
+    <view class="filter-panel" wx:if="{{showFilter}}">
+      <view class="filter-row">
+        <view class="filter-label">课程</view>
+        <input class="filter-input" placeholder="按课程名筛选" placeholder-style="color:#A0B8B6" value="{{course}}" bindinput="onCourseInput" />
+      </view>
+      <view class="filter-row">
+        <view class="filter-label">开始</view>
+        <picker mode="date" value="{{start}}" bindchange="onStartDate">
+          <view class="filter-input picker">{{start || '选择日期'}}</view>
+        </picker>
+      </view>
+      <view class="filter-row">
+        <view class="filter-label">结束</view>
+        <picker mode="date" value="{{end}}" bindchange="onEndDate">
+          <view class="filter-input picker">{{end || '选择日期'}}</view>
+        </picker>
+      </view>
+      <view class="filter-btns">
+        <button class="btn-reset" bindtap="onReset">重置</button>
+        <button class="btn-search" bindtap="onSearch">查询</button>
+      </view>
+    </view>
+
+    <!-- Records list -->
+    <view wx:if="{{records.length === 0 && !loading}}" class="empty">
+      <view class="empty-icon"><view class="icon-clipboard" style="width:48rpx;height:60rpx;"></view></view>
+      <view class="empty-text">暂无签到记录</view>
+    </view>
+
+    <view wx:for="{{records}}" wx:key="id" class="record-card">
+      <view class="record-dot dot-{{item.status}}"></view>
+      <view class="record-body">
+        <view class="record-top">
+          <view class="record-title">{{ item.task_title || '签到任务' }}</view>
+          <view class="record-tag tag-{{item.status}}">{{ item.status === 'checked' ? '已签到' : (item.status === 'late' ? '迟到' : (item.status === 'leave' ? '请假' : '缺勤')) }}</view>
+        </view>
+        <view class="record-sub">
+          <text class="record-course"><view class="icon-file" style="display:inline-block;vertical-align:middle;margin-right:4rpx;"></view>{{ item.course_name || '通用' }}</text>
+          <text class="record-time"><view class="icon-clock" style="display:inline-block;vertical-align:middle;margin-right:4rpx;"></view>{{ item.checkin_time || '-' }}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Bottom bar -->
+  <view class="bottom-bar">
+    <view class="bottom-item" bindtap="goHome">
+      <view class="bottom-icon"><view class="icon-home"></view></view>
+      <view class="bottom-text">首页</view>
+    </view>
+    <view class="bottom-item" bindtap="goAppealList">
+      <view class="bottom-icon"><view class="icon-file"></view></view>
+      <view class="bottom-text">请假</view>
+    </view>
+    <view class="bottom-item bottom-active" bindtap="goRecords">
+      <view class="bottom-icon"><view class="icon-chart"></view></view>
+      <view class="bottom-text">记录</view>
+    </view>
+    <view class="bottom-item" bindtap="goSettings">
+      <view class="bottom-icon"><view class="icon-gear"></view></view>
+      <view class="bottom-text">设置</view>
+    </view>
+  </view>
+</view>

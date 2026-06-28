@@ -1,0 +1,172 @@
+/* 关键：使用 fixed + overflow:hidden 彻底固定页面容器 */
+.page {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(to bottom, #FFFFFF 0%, #E8F8F5 25%, #B2EBE3 60%, #4ECDC4 100%);
+  /* GPU 加速，防止重绘 */
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+/* 内部滚动容器 */
+.page-inner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 返回键 */
+.back-btn {
+  position: fixed;
+  top: calc(env(safe-area-inset-top) + 16rpx);
+  left: 20rpx;
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  background: rgba(255,255,255,.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  border: 1rpx solid rgba(255,255,255,.6);
+  box-shadow: 0 2rpx 16rpx rgba(0,0,0,.08);
+}
+.back-btn.hide {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.8);
+}
+
+/* 顶部 */
+.header {
+  padding: 120rpx 32rpx 40rpx;
+}
+.header-title {
+  font-size: 38rpx;
+  font-weight: 800;
+  color: #1A3C3A;
+}
+.header-sub {
+  font-size: 24rpx;
+  color: #5A7D7C;
+  margin-top: 6rpx;
+}
+
+/* 表单卡片 */
+.form-card {
+  margin: 0 28rpx;
+  background: rgba(255,255,255,.65);
+  backdrop-filter: blur(14px);
+  border-radius: 28rpx;
+  padding: 12rpx 28rpx;
+  border: 1rpx solid rgba(255,255,255,.5);
+  box-shadow: 0 4rpx 24rpx rgba(0,0,0,.04);
+}
+.form-item {
+  padding: 16rpx 0;
+}
+.form-item + .form-item {
+  border-top: 1rpx solid rgba(38,166,154,.06);
+}
+.form-label {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 12rpx;
+}
+
+/* 输入框 */
+.input-wrap {
+  display: flex;
+  align-items: center;
+  background: rgba(168,230,207,.12);
+  border: 2rpx solid rgba(38,166,154,.1);
+  border-radius: 16rpx;
+  padding: 0 24rpx;
+  height: 88rpx;
+  transition: all .25s ease;
+}
+.input-focus {
+  background: rgba(168,230,207,.18);
+  border-color: #26A69A;
+  box-shadow: 0 0 0 4rpx rgba(38,166,154,.1);
+}
+.input-icon {
+  width: 36rpx;
+  height: 36rpx;
+  margin-right: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #7A9E9C;
+}
+.input-field {
+  flex: 1;
+  height: 88rpx;
+  font-size: 30rpx;
+  color: #1A3C3A;
+}
+
+/* 图标 */
+.icon-lock {
+  width: 22rpx;
+  height: 26rpx;
+  border: 3rpx solid currentColor;
+  border-radius: 4rpx;
+  position: relative;
+}
+.icon-lock::before {
+  content: '';
+  position: absolute;
+  top: -10rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12rpx;
+  height: 8rpx;
+  border: 3rpx solid currentColor;
+  border-bottom: none;
+  border-radius: 6rpx 6rpx 0 0;
+}
+.icon-lock::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  width: 4rpx;
+  height: 4rpx;
+  background: currentColor;
+  border-radius: 50%;
+}
+
+/* 提交按钮 */
+.btn-area {
+  margin: 48rpx 28rpx;
+}
+.btn-submit {
+  width: 100%;
+  height: 96rpx;
+  line-height: 96rpx;
+  background: linear-gradient(135deg, #26A69A, #0D9488);
+  color: #FFF;
+  border: none;
+  border-radius: 24rpx;
+  font-size: 34rpx;
+  font-weight: 700;
+  box-shadow: 0 6rpx 28rpx rgba(13,148,136,.25);
+}
+.btn-submit:active {
+  transform: scale(.98);
+  box-shadow: 0 2rpx 12rpx rgba(13,148,136,.15);
+}

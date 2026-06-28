@@ -1,0 +1,32 @@
+meta {
+  name: 一键提醒未签
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/home/remind
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{teacherToken}}
+}
+
+body:json {
+  {
+    "task_id": 49
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.code: eq 0
+}
+
+tests {
+  test("一键提醒成功", function() {
+    expect(res.body.code).to.equal(0);
+  });
+}

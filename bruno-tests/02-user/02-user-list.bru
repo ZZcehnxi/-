@@ -1,0 +1,38 @@
+meta {
+  name: 用户列表分页
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/user/list
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{token}}
+}
+
+body:json {
+  {
+    "pageNum": 1,
+    "pageSize": 10
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.code: eq 0
+  res.body.totalNum: gt 0
+}
+
+tests {
+  test("分页响应符合PageResponseVo规范", function() {
+    expect(res.body).to.have.property("totalNum");
+    expect(res.body).to.have.property("totalPage");
+    expect(res.body).to.have.property("pageNum");
+    expect(res.body).to.have.property("pageSize");
+    expect(res.body.data).to.be.an("array");
+  });
+}

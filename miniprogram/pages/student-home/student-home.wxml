@@ -1,0 +1,146 @@
+<view class="page">
+  <!-- 极光背景 -->
+  <view class="aurora-1"></view>
+  <view class="aurora-2"></view>
+  <view class="aurora-3"></view>
+  <view class="aurora-4"></view>
+
+  <!-- 顶部栏 -->
+  <view class="header">
+    <view class="header-left">
+      <view class="greeting">Hi, {{ user.name || '同学' }}</view>
+      <view class="sub">{{ user.class_name || '' }} · {{ user.student_id || '' }}</view>
+    </view>
+  </view>
+
+  <!-- 出勤统计卡片 -->
+  <view class="stats-card" wx:if="{{stats}}">
+    <view class="stats-top">
+      <view class="stats-left">
+        <view class="stats-label">我的出勤</view>
+        <view class="stats-grid">
+          <view class="stat-item">
+            <view class="stat-icon-wrap"><view class="icon-total"></view></view>
+            <view class="stat-num">{{ stats.total || 0 }}</view>
+            <view class="stat-text">总次数</view>
+          </view>
+          <view class="stat-item">
+            <view class="stat-icon-wrap si-green"><view class="icon-check-sm"></view></view>
+            <view class="stat-num c-green">{{ stats.checked || 0 }}</view>
+            <view class="stat-text">已签到</view>
+          </view>
+          <view class="stat-item">
+            <view class="stat-icon-wrap si-orange"><view class="icon-clock-sm"></view></view>
+            <view class="stat-num c-orange">{{ stats.late || 0 }}</view>
+            <view class="stat-text">迟到</view>
+          </view>
+          <view class="stat-item">
+            <view class="stat-icon-wrap si-red"><view class="icon-cross-sm"></view></view>
+            <view class="stat-num c-red">{{ stats.absent || 0 }}</view>
+            <view class="stat-text">缺勤</view>
+          </view>
+        </view>
+      </view>
+      <!-- 渐变环形图 -->
+      <view class="ring-wrap">
+        <view class="ring-track"></view>
+        <view class="ring-fill" style="background: conic-gradient(from 270deg, #0D9488 0%, #26A69A {{stats.attend_rate || 0}}%, #B2DFDB {{stats.attend_rate || 0}}%, transparent 100%)"></view>
+        <view class="ring-center">
+          <view class="ring-arrow">↑</view>
+          <view class="ring-num">{{ stats.attend_rate || 0 }}<text class="ring-unit">%</text></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 班级标签 -->
+  <view class="section" wx:if="{{classes.length > 0}}">
+    <view class="section-title">我的班级</view>
+    <scroll-view scroll-x class="class-scroll">
+      <view class="class-chip" wx:for="{{classes}}" wx:key="id">{{ item.name }}</view>
+    </scroll-view>
+  </view>
+
+  <!-- Tab -->
+  <view class="tab-bar">
+    <view class="tab-item {{ tab === 'active' ? 'tab-active' : '' }}" bindtap="switchTab" data-v="active">
+      待签到
+      <view class="tab-dot" wx:if="{{tasks.length > 0}}"></view>
+    </view>
+    <view class="tab-item {{ tab === 'records' ? 'tab-active' : '' }}" bindtap="switchTab" data-v="records">我的记录</view>
+  </view>
+
+  <!-- 待签到 -->
+  <block wx:if="{{ tab === 'active' }}">
+    <view wx:if="{{tasks.length === 0}}" class="empty-state">
+      <view class="empty-circle">
+        <view class="empty-icon-inner">
+          <view class="icon-check-big"></view>
+        </view>
+      </view>
+      <view class="empty-title">当前没有待签到任务</view>
+      <view class="empty-sub">所有任务都已完成，好好休息吧</view>
+      <view class="btn-refresh" bindtap="loadTasks">刷新任务</view>
+    </view>
+    <view wx:for="{{tasks}}" wx:key="id" class="task-card" bindtap="goCheckin" data-id="{{item.id}}" data-title="{{item.title}}" data-method="{{item.checkin_method}}">
+      <view class="task-left">
+        <view class="task-dot"></view>
+        <view class="task-time">{{ item.end_time ? item.end_time.slice(11,16) : '' }}</view>
+      </view>
+      <view class="task-body">
+        <view class="task-title">{{ item.title }}</view>
+        <view class="task-meta">
+          <text class="task-tag">{{ item.checkin_method === 'both' ? '定位+人脸' : (item.checkin_method === 'gps' ? '定位' : (item.checkin_method === 'face' ? '人脸' : (item.checkin_method === 'text' ? '文字打卡' : '签到码'))) }}</text>
+          <text class="task-course">{{ item.course_name || '通用' }}</text>
+        </view>
+        <view class="task-teacher">
+          <view class="icon-teacher"></view> {{ item.teacher_name }}
+        </view>
+      </view>
+      <view class="task-arrow">›</view>
+    </view>
+  </block>
+
+  <!-- 我的记录 -->
+  <block wx:else>
+    <view wx:if="{{records.length === 0}}" class="empty-state">
+      <view class="empty-circle">
+        <view class="empty-icon-inner">
+          <view class="icon-clipboard-big"></view>
+        </view>
+      </view>
+      <view class="empty-title">还没有签到记录</view>
+      <view class="empty-sub">完成签到这里会显示你的记录</view>
+    </view>
+    <view wx:for="{{records}}" wx:key="id" class="record-card">
+      <view class="record-dot dot-{{item.status}}"></view>
+      <view class="record-body">
+        <view class="record-title">{{ item.task_title || '签到' }}</view>
+        <view class="record-sub">
+          <text class="record-status status-{{item.status}}">{{ item.status === 'checked' ? '已签到' : (item.status === 'late' ? '迟到' : (item.status === 'leave' ? '请假' : '缺勤')) }}</text>
+          <text class="record-time">{{ item.checkin_time || '-' }}</text>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 底部导航 -->
+  <view class="bottom-bar">
+    <view class="bottom-item bottom-active" bindtap="goHome">
+      <view class="bottom-icon"><view class="icon-home"></view></view>
+      <view class="bottom-text">首页</view>
+    </view>
+    <view class="bottom-item" bindtap="goAppealList">
+      <view class="bottom-icon"><view class="icon-file"></view></view>
+      <view class="bottom-text">请假</view>
+    </view>
+    <view class="bottom-item" bindtap="goRecords">
+      <view class="bottom-icon"><view class="icon-chart"></view></view>
+      <view class="bottom-text">记录</view>
+    </view>
+    <view class="bottom-item" bindtap="goSettings">
+      <view class="bottom-icon"><view class="icon-gear"></view></view>
+      <view class="bottom-text">设置</view>
+    </view>
+  </view>
+</view>

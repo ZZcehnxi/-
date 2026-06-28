@@ -1,0 +1,42 @@
+meta {
+  name: 管理员登录
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/auth/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "username": "admin",
+    "password": "admin123"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.code: eq 0
+  res.body.data.token: isDefined
+  res.body.data.user.role: eq admin
+}
+
+script:post-response {
+  if (res.body.code === 0) {
+    bru.setEnvVar("token", res.body.data.token);
+    bru.setEnvVar("adminToken", res.body.data.token);
+  }
+}
+
+tests {
+  test("登录成功返回token", function() {
+    expect(res.body.code).to.equal(0);
+    expect(res.body.data.token).to.be.a("string");
+  });
+  test("角色为admin", function() {
+    expect(res.body.data.user.role).to.equal("admin");
+  });
+}

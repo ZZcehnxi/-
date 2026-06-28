@@ -1,0 +1,30 @@
+meta {
+  name: 打卡人脸状态
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/punch/faceStatus
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{studentToken}}
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 200
+  res.body.code: eq 0
+}
+
+tests {
+  test("打卡人脸状态查询成功", function() {
+    expect(res.body.code).to.equal(0);
+  });
+}

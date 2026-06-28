@@ -1,0 +1,36 @@
+meta {
+  name: 修改用户
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/user/update
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{token}}
+}
+
+body:json {
+  {
+    "id": {{newUserId}},
+    "name": "Bruno已改名",
+    "phone": "13911112222"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.code: eq 0
+  res.body.data.name: eq Bruno已改名
+}
+
+tests {
+  test("修改用户成功", function() {
+    expect(res.body.code).to.equal(0);
+    expect(res.body.data.name).to.equal("Bruno已改名");
+  });
+}

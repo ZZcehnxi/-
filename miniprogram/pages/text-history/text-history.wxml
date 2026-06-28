@@ -1,0 +1,104 @@
+<view class="page">
+  <!-- 返回键 -->
+  <view class="back-btn" bindtap="goBack">←</view>
+
+  <!-- Filter bar -->
+  <view class="filter-card">
+    <view class="filter-row">
+      <picker
+        mode="selector"
+        range="{{classroomNames}}"
+        value="{{classroomIndex}}"
+        bindchange="onClassroomChange"
+      >
+        <view class="filter-picker">
+          <text class="filter-icon">🏫</text>
+          <text class="filter-text">{{classroomIndex === 0 ? '全部班级' : classroomNames[classroomIndex]}}</text>
+          <view class="form-picker-arrow"></view>
+        </view>
+      </picker>
+
+      <picker mode="date" value="{{filterStart}}" bindchange="onFilterStartChange">
+        <view class="filter-picker">
+          <text class="filter-icon">📅</text>
+          <text class="filter-text">{{filterStart || '开始日期'}}</text>
+        </view>
+      </picker>
+
+      <picker mode="date" value="{{filterEnd}}" bindchange="onFilterEndChange">
+        <view class="filter-picker">
+          <text class="filter-icon">📅</text>
+          <text class="filter-text">{{filterEnd || '结束日期'}}</text>
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <!-- Task list -->
+  <view wx:if="{{tasks.length > 0}}">
+    <view class="task-card" wx:for="{{tasks}}" wx:key="id">
+      <!-- Task header -->
+      <view class="task-header">
+        <view class="task-title-row">
+          <text class="task-title ellipsis">{{item.title}}</text>
+          <view class="tag tag-{{item.statusType || 'default'}}">{{item.statusText || '未知'}}</view>
+        </view>
+        <view wx:if="{{item.classroom_names}}" class="task-class">
+          <text class="text-sm text-muted">{{item.classroom_names}}</text>
+        </view>
+      </view>
+
+      <!-- Task info -->
+      <view class="task-info">
+        <view wx:if="{{item.requirementPreview}}" class="info-item">
+          <text class="info-icon">📝</text>
+          <text class="info-text requirement-preview">{{item.requirementPreview}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-icon">⏰</text>
+          <text class="info-text">{{item.start_time}} ~ {{item.end_time}}</text>
+        </view>
+        <view wx:if="{{item.signed_count !== undefined}}" class="info-item">
+          <text class="info-icon">📊</text>
+          <text class="info-text">已签 {{item.signed_count}} / 未签 {{item.unsigned_count}}</text>
+        </view>
+      </view>
+
+      <!-- Action buttons -->
+      <view class="task-actions">
+        <view class="action-btn" bindtap="goDetail" data-id="{{item.id}}">
+          <text class="action-icon">📄</text>
+          <text class="action-text">查看明细</text>
+        </view>
+        <view class="action-btn" bindtap="exportTask" data-id="{{item.id}}">
+          <text class="action-icon">📥</text>
+          <text class="action-text">导出</text>
+        </view>
+        <view wx:if="{{item.status === 'active'}}" class="action-btn action-danger" bindtap="endTask" data-id="{{item.id}}">
+          <text class="action-icon">⏹</text>
+          <text class="action-text">结束</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- Load more -->
+    <view wx:if="{{hasMore}}" class="load-more" bindtap="loadMore">
+      <text class="text-sm text-muted">{{loading ? '加载中...' : '加载更多'}}</text>
+    </view>
+    <view wx:if="{{!hasMore && tasks.length > 0}}" class="load-more">
+      <text class="text-sm text-muted">— 没有更多了 —</text>
+    </view>
+  </view>
+
+  <!-- Empty state -->
+  <view wx:if="{{!loading && tasks.length === 0}}" class="empty">
+    <text class="empty-icon">📝</text>
+    <text class="empty-text">暂无文字打卡记录</text>
+  </view>
+
+  <!-- Loading -->
+  <view wx:if="{{loading && tasks.length === 0}}" class="loading">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+</view>

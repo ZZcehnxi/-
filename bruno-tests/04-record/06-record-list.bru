@@ -1,0 +1,35 @@
+meta {
+  name: 签到记录列表
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/record/list
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{token}}
+}
+
+body:json {
+  {
+    "pageNum": 1,
+    "pageSize": 50,
+    "task_id": {{activeTaskId}}
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.code: eq 0
+}
+
+tests {
+  test("按任务查询签到记录", function() {
+    expect(res.body.code).to.equal(0);
+    expect(res.body.totalNum).to.be.at.least(1);
+  });
+}

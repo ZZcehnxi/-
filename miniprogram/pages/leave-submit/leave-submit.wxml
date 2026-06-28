@@ -1,0 +1,56 @@
+<view class="page">
+  <view class="back-btn" bindtap="goBack">←</view>
+
+  <view class="header-bg">
+    <view class="header-title">提前请假</view>
+    <view class="header-sub">选择班级和时间段，提交后等待老师审核</view>
+  </view>
+
+  <view class="content-area">
+    <!-- 选择班级 -->
+    <view class="card">
+      <view class="card-label">选择班级</view>
+      <picker bindchange="onClassSelect" range="{{classes}}" range-key="name">
+        <view class="picker-box">
+          <text class="{{selectedClass ? '' : 'placeholder'}}">{{ selectedClass.name || '请选择班级' }}</text>
+          <text class="picker-arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 开始时间 -->
+    <view class="card">
+      <view class="card-label">请假开始时间</view>
+      <view class="time-row">
+        <picker mode="date" value="{{startDate}}" start="{{minDate}}" bindchange="onStartDate">
+          <view class="time-picker">{{ startDate || '选择日期' }}</view>
+        </picker>
+        <picker mode="time" value="{{startTime}}" bindchange="onStartTime">
+          <view class="time-picker">{{ startTime || '选择时间' }}</view>
+        </picker>
+      </view>
+    </view>
+
+    <!-- 结束时间 -->
+    <view class="card">
+      <view class="card-label">请假结束时间</view>
+      <view class="time-row">
+        <picker mode="date" value="{{endDate}}" start="{{minDate}}" bindchange="onEndDate">
+          <view class="time-picker">{{ endDate || '选择日期' }}</view>
+        </picker>
+        <picker mode="time" value="{{endTime}}" bindchange="onEndTime">
+          <view class="time-picker">{{ endTime || '选择时间' }}</view>
+        </picker>
+      </view>
+    </view>
+
+    <!-- 请假理由 -->
+    <view class="card">
+      <view class="card-label">请假理由 <text class="required">*</text></view>
+      <textarea class="text-area" placeholder="请填写请假理由..." placeholder-style="color:#A0B8B6" maxlength="200" value="{{reason}}" bindinput="onReasonInput" />
+      <view class="form-count">{{ reason.length }}/200</view>
+    </view>
+
+    <button class="btn-submit" loading="{{loading}}" bindtap="onSubmit">提交申请</button>
+  </view>
+</view>

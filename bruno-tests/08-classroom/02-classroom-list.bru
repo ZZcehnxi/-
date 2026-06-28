@@ -1,0 +1,35 @@
+meta {
+  name: 班级列表
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/classroom/list
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{teacherToken}}
+}
+
+body:json {
+  {
+    "page": 1,
+    "page_size": 10
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.code: eq 0
+  res.body.totalNum: gt 0
+}
+
+tests {
+  test("班级列表返回成功", function() {
+    expect(res.body.code).to.equal(0);
+    expect(res.body.totalNum).to.be.above(0);
+  });
+}

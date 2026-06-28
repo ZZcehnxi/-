@@ -1,0 +1,41 @@
+meta {
+  name: 错误验证码应拒绝
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/auth/register
+  body: json
+  auth: none
+}
+
+script:pre-request {
+  // 合法且唯一的学号（纯数字）
+  bru.setVar("badSid", "9" + Date.now().toString().slice(-7));
+}
+
+body:json {
+  {
+    "role": "student",
+    "username": "{{regUser}}_wc",
+    "password": "123456",
+    "name": "验证码错误",
+    "student_id": "{{badSid}}",
+    "class_name": "测试班",
+    "phone": "{{regPhone}}",
+    "code": "000000"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.code: neq 0
+}
+
+tests {
+  test("错误验证码被拒绝", function() {
+    expect(res.body.code).to.not.equal(0);
+    expect(res.body.message).to.include("验证码");
+  });
+}
