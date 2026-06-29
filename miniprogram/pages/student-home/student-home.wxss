@@ -31,7 +31,7 @@
 /* ===== 顶部栏 ===== */
 .header {
   display: flex; justify-content: space-between; align-items: center;
-  padding: 80rpx 36rpx 24rpx; position: relative; z-index: 1;
+  padding: calc(env(safe-area-inset-top) + 48rpx) 36rpx 24rpx; position: relative; z-index: 1;
 }
 .greeting { font-size: 40rpx; font-weight: 700; color: #1A3C3A; }
 .sub { font-size: 24rpx; color: #5A7D7C; margin-top: 6rpx; }

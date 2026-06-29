@@ -84,5 +84,13 @@ module.exports = {
   classroomUpdate: d => r('/classroom/update', d),
   classroomDelete: d => r('/classroom/delete', d),
   classroomMembers: d => r('/classroom/members', d),
-  classroomRemoveMember: d => r('/classroom/removeMember', d)
+  classroomRemoveMember: d => r('/classroom/removeMember', d),
+  classroomJoin: d => r('/classroom/join', d),
+  classroomRefreshCode: d => r('/classroom/refreshInviteCode', d),
+  classroomMyClasses: d => r('/classroom/myClasses', d),
+
+  // Stats
+  statsOverview: d => r('/stats/overview', d),
+  statsDimension: d => r('/stats/dimension', d),
+  statsTrend: d => r('/stats/trend', d),
 }

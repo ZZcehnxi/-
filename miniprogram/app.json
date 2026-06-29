@@ -21,10 +21,14 @@
     "pages/leave-approve/leave-approve",
     "pages/text-publish/text-publish",
     "pages/text-history/text-history",
+    "pages/text-overview/text-overview",
+    "pages/class-stats/class-stats",
     "pages/personal/personal",
     "pages/notice/notice",
     "pages/change-pwd/change-pwd",
-    "pages/security/security"
+    "pages/security/security",
+    "pages/class-members/class-members",
+    "pages/class-my/class-my"
   ],
   "window": {
     "navigationBarBackgroundColor": "#115E59",

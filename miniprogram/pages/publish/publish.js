@@ -182,7 +182,6 @@ Page({
 
   hideForm() { this.setData({ showForm: false }) },
   preventBubble() {},
-  preventBubble() {},
 
   async loadClassrooms() {
     try {

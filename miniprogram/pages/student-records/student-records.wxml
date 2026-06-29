@@ -55,6 +55,13 @@
           <text class="record-course"><view class="icon-file" style="display:inline-block;vertical-align:middle;margin-right:4rpx;"></view>{{ item.course_name || '通用' }}</text>
           <text class="record-time"><view class="icon-clock" style="display:inline-block;vertical-align:middle;margin-right:4rpx;"></view>{{ item.checkin_time || '-' }}</text>
         </view>
+        <view wx:if="{{item.text_content}}" class="record-text">
+          <text class="record-text-label">打卡内容：</text>
+          <text class="record-text-content">{{ item.text_content }}</text>
+        </view>
+        <view wx:if="{{item.status === 'absent'}}" class="record-action">
+          <view class="appeal-btn" catchtap="goAppeal" data-id="{{item.task_id}}" data-title="{{item.task_title}}">申诉</view>
+        </view>
       </view>
     </view>
   </view>

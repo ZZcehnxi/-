@@ -41,7 +41,11 @@ Page({
     this.setData({ loading: true })
     try {
       const res = await app.request('/task/list', { pageNum: 1, pageSize: 50, status: 'active' })
-      if (res.code === 0) this.setData({ tasks: res.data || [] })
+      if (res.code === 0) {
+        // 过滤掉已签到/已迟到的任务
+        const tasks = (res.data || []).filter(t => !t.my_status || (t.my_status !== 'checked' && t.my_status !== 'late'))
+        this.setData({ tasks })
+      }
     } finally {
       this.setData({ loading: false })
     }
@@ -64,6 +68,11 @@ Page({
 
   goSettings() {
     wx.navigateTo({ url: '/pages/settings/settings' })
+  },
+
+  goClassMembers(e) {
+    const { id, name } = e.currentTarget.dataset
+    wx.navigateTo({ url: `/pages/class-members/class-members?id=${id}&name=${encodeURIComponent(name)}` })
   },
 
   goHome() {

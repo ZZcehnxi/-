@@ -5,6 +5,7 @@ Page({
     user: {},
     profile: null,
     hasFace: false,
+    classes: [],
     showPhoneModal: false,
     phoneForm: { phone: '', code: '' },
     sending: false,
@@ -16,6 +17,7 @@ Page({
     this.setData({ user: app.globalData.user || {} })
     this.loadProfile()
     this.loadFaceStatus()
+    this.loadClasses()
   },
 
   async loadProfile() {
@@ -27,6 +29,11 @@ Page({
     app.request('/punch/faceStatus').then(res => {
       if (res.code === 0) this.setData({ hasFace: res.data.has_face })
     })
+  },
+
+  async loadClasses() {
+    const res = await app.request('/classroom/myClasses')
+    if (res.code === 0) this.setData({ classes: res.data || [] })
   },
 
   // ---- 绑定手机号 ----
@@ -93,6 +100,10 @@ Page({
 
   goClassJoin() {
     wx.navigateTo({ url: '/pages/class-join/class-join' })
+  },
+
+  goMyClasses() {
+    wx.navigateTo({ url: '/pages/class-my/class-my' })
   },
 
   preventBubble() {},

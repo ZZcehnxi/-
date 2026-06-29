@@ -54,9 +54,9 @@ Page({
     this.loadRecords()
   },
 
-  goTimeline(e) {
-    const id = e.currentTarget.dataset.id
-    wx.navigateTo({ url: `/pages/student-records/timeline?record_id=${id}` })
+  goAppeal(e) {
+    const { id, title } = e.currentTarget.dataset
+    wx.navigateTo({ url: `/pages/appeal-submit/appeal-submit?task_id=${id}&title=${encodeURIComponent(title || '')}&type=appeal` })
   },
 
   goHome() {

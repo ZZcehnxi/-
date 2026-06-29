@@ -57,7 +57,7 @@
   <view class="section" wx:if="{{classes.length > 0}}">
     <view class="section-title">我的班级</view>
     <scroll-view scroll-x class="class-scroll">
-      <view class="class-chip" wx:for="{{classes}}" wx:key="id">{{ item.name }}</view>
+      <view class="class-chip" wx:for="{{classes}}" wx:key="id" bindtap="goClassMembers" data-id="{{item.id}}" data-name="{{item.name}}">{{ item.name }}</view>
     </scroll-view>
   </view>
 

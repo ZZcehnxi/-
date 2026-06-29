@@ -17,6 +17,7 @@ Page({
     step: 'ready',
     textContent: '',
     requirement: '',
+    alreadySigned: false,
   },
 
   onLoad(opt) {
@@ -28,7 +29,29 @@ Page({
     })
     if (method === 'gps' || method === 'both') this.getLocation()
     if (method === 'face' || method === 'both') this.checkFace()
-    if (method === 'text') this.loadTaskRequirement()
+    if (method === 'text') {
+      this.loadTaskRequirement()
+      this.checkAlreadySigned()
+    }
+  },
+
+  async checkAlreadySigned() {
+    // 通过查询自己的记录来判断是否已签到
+    const res = await app.request('/record/myList', { pageNum: 1, pageSize: 50 })
+    if (res.code === 0 && res.data) {
+      const record = (res.data || []).find(r => r.task_id === this.data.taskId)
+      if (record && (record.status === 'checked' || record.status === 'late')) {
+        this.setData({
+          alreadySigned: true,
+          signedStatus: record.status,
+          step: 'done',
+          result: {
+            ok: true,
+            msg: record.status === 'late' ? '你已签到（迟到）' : '你已签到，无需重复签到',
+          },
+        })
+      }
+    }
   },
 
   loadTaskRequirement() {

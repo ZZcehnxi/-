@@ -26,7 +26,7 @@
 
 /* Header */
 .header-bg {
-  padding: 120rpx 36rpx 48rpx;
+  padding: calc(env(safe-area-inset-top) + 48rpx) 36rpx 48rpx;
   flex-shrink: 0;
 }
 .user-row {
@@ -268,4 +268,7 @@
   border-left: 18rpx solid transparent; border-right: 18rpx solid transparent;
   border-bottom: 14rpx solid currentColor;
 }
+.icon-plus { width: 28rpx; height: 28rpx; position: relative; }
+.icon-plus::before { content: ''; position: absolute; top: 50%; left: 0; width: 100%; height: 3rpx; background: currentColor; border-radius: 2rpx; transform: translateY(-50%); }
+.icon-plus::after { content: ''; position: absolute; left: 50%; top: 0; width: 3rpx; height: 100%; background: currentColor; border-radius: 2rpx; transform: translateX(-50%); }
 

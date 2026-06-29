@@ -24,7 +24,7 @@
 
 /* Header */
 .header-bg {
-  padding: 120rpx 32rpx 48rpx 100rpx;
+  padding: calc(env(safe-area-inset-top) + 48rpx) 32rpx 48rpx 100rpx;
   text-align: center;
   color: #FFF;
 }

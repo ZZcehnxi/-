@@ -118,5 +118,40 @@ Page({
     wx.navigateTo({
       url: `/pages/class-students/class-students?id=${id}`
     })
+  },
+
+  // ---- 邀请码功能 ----
+
+  copyCode(e) {
+    const code = e.currentTarget.dataset.code
+    wx.setClipboardData({
+      data: code,
+      success: () => {
+        wx.showToast({ title: '已复制邀请码', icon: 'success' })
+      }
+    })
+  },
+
+  refreshCode(e) {
+    const id = e.currentTarget.dataset.id
+    wx.showModal({
+      title: '刷新邀请码',
+      content: '刷新后旧邀请码立即失效，确定要刷新吗？',
+      confirmColor: '#26A69A',
+      success: (r) => {
+        if (!r.confirm) return
+        wx.showLoading({ title: '刷新中...' })
+        api.classroomRefreshCode({ classroom_id: id }).then(res => {
+          if (res.code === 0) {
+            wx.showToast({ title: '已刷新', icon: 'success' })
+            this.loadClasses()
+          } else {
+            wx.showToast({ title: res.message, icon: 'none' })
+          }
+        }).catch(() => {}).finally(() => {
+          wx.hideLoading()
+        })
+      }
+    })
   }
 })

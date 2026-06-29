@@ -193,7 +193,7 @@ Page({
         if (role === 'student') {
           wx.reLaunch({ url: '/pages/student-home/student-home' })
         } else if (role === 'teacher') {
-          wx.reLaunch({ url: '/pages/personal/personal' })
+          wx.reLaunch({ url: '/pages/publish/publish' })
         } else {
           wx.reLaunch({ url: '/pages/student-home/student-home' })
         }

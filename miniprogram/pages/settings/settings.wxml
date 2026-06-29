@@ -5,7 +5,7 @@
   <!-- Header -->
   <view class="header-bg">
     <view class="user-row">
-      <view class="user-avatar">{{ user.name[0] || '?' }}</view>
+      <view class="user-avatar">{{ (user.name || '?')[0] }}</view>
       <view class="user-info">
         <view class="user-name">{{ user.name || '-' }}</view>
         <view class="user-meta">{{ user.student_id || '' }} · {{ user.class_name || '' }}</view>
@@ -32,9 +32,19 @@
         <view class="menu-value {{hasFace ? 'val-green' : 'val-orange'}}">{{ hasFace ? '已录入' : '未录入' }}</view>
         <view class="menu-arrow">›</view>
       </view>
+    </view>
+
+    <!-- 班级管理 -->
+    <view class="group-title">班级管理</view>
+    <view class="menu-card">
+      <view class="menu-item" bindtap="goMyClasses">
+        <view class="menu-left"><view class="menu-icon"><view class="icon-school"></view></view><view class="menu-text">我的班级</view></view>
+        <view class="menu-value">{{ classes.length || 0 }}个</view>
+        <view class="menu-arrow">›</view>
+      </view>
       <view class="menu-divider"></view>
       <view class="menu-item" bindtap="goClassJoin">
-        <view class="menu-left"><view class="menu-icon"><view class="icon-school"></view></view><view class="menu-text">加入班级</view></view>
+        <view class="menu-left"><view class="menu-icon"><view class="icon-plus"></view></view><view class="menu-text">加入班级</view></view>
         <view class="menu-arrow">›</view>
       </view>
     </view>

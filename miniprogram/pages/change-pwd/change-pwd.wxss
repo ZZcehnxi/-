@@ -49,7 +49,7 @@
 
 /* 顶部 */
 .header {
-  padding: 120rpx 32rpx 40rpx;
+  padding: calc(env(safe-area-inset-top) + 48rpx) 32rpx 40rpx;
 }
 .header-title {
   font-size: 38rpx;

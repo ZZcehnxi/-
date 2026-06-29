@@ -4,18 +4,18 @@
 
   <view class="header-bg">
     <view class="header-icon"><view class="icon-file"></view></view>
-    <view class="header-title">请假申请</view>
+    <view class="header-title">{{ type === 'appeal' ? '缺勤申诉' : '请假申请' }}</view>
     <view class="header-task" wx:if="{{taskTitle}}">任务：{{ taskTitle }}</view>
   </view>
 
   <view class="content-area">
     <view class="card">
-      <view class="card-label">请假原因 <text class="required">*</text></view>
-      <textarea class="form-textarea" placeholder="请详细说明请假原因..." placeholder-style="color:#A0B8B6" maxlength="200" value="{{reason}}" bindinput="onReasonInput" />
+      <view class="card-label">{{ type === 'appeal' ? '申诉理由' : '请假原因' }} <text class="required">*</text></view>
+      <textarea class="form-textarea" placeholder="{{ type === 'appeal' ? '请详细说明申诉理由...' : '请详细说明请假原因...' }}" placeholder-style="color:#A0B8B6" maxlength="200" value="{{reason}}" bindinput="onReasonInput" />
       <view class="form-count">{{ reason.length }}/200</view>
     </view>
 
-    <button class="btn-submit" loading="{{loading}}" bindtap="onSubmit">提交申请</button>
+    <button class="btn-submit" loading="{{loading}}" bindtap="onSubmit">{{ type === 'appeal' ? '提交申诉' : '提交申请' }}</button>
   </view>
 
   <!-- Bottom bar -->

@@ -1,0 +1,29 @@
+<view class="page">
+  <view class="back-btn" bindtap="goBack">←</view>
+
+  <view class="header">
+    <view class="header-title">我的班级</view>
+    <view class="header-sub">已加入 {{ classes.length }} 个班级</view>
+  </view>
+
+  <view wx:if="{{classes.length > 0}}">
+    <view class="class-card" wx:for="{{classes}}" wx:key="id" bindtap="goMembers" data-id="{{item.id}}" data-name="{{item.name}}">
+      <view class="class-icon-wrap"><view class="icon-school"></view></view>
+      <view class="class-info">
+        <view class="class-name">{{ item.name }}</view>
+        <view class="class-meta">教师：{{ item.teacher_name || '-' }} · {{ item.member_count || 0 }}人</view>
+      </view>
+      <view class="class-arrow">›</view>
+    </view>
+  </view>
+
+  <view wx:if="{{!loading && classes.length === 0}}" class="empty-state">
+    <view class="empty-icon-wrap"><view class="icon-school"></view></view>
+    <view class="empty-title">还没有加入班级</view>
+    <view class="empty-sub">点击下方按钮加入班级</view>
+  </view>
+
+  <view class="join-wrap">
+    <view class="btn-join" bindtap="goJoin">+ 加入班级</view>
+  </view>
+</view>

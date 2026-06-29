@@ -67,6 +67,7 @@
 }
 .leave-top { display: flex; justify-content: space-between; align-items: center; }
 .leave-type { font-size: 30rpx; font-weight: 700; color: #1A3C3A; }
+.leave-task { font-size: 24rpx; color: #5A7D7C; margin-top: 8rpx; }
 .leave-status { font-size: 22rpx; padding: 4rpx 16rpx; border-radius: 999rpx; font-weight: 600; }
 .leave-time { font-size: 24rpx; color: #5A7D7C; margin-top: 12rpx; }
 .leave-reason { font-size: 28rpx; color: #264653; margin-top: 12rpx; line-height: 1.6; }

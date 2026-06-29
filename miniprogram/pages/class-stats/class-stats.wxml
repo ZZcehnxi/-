@@ -1,0 +1,93 @@
+<view class="page">
+  <!-- 返回键 -->
+  <view class="back-btn" bindtap="goBack">←</view>
+
+  <!-- 顶部标题 -->
+  <view class="header">
+    <view class="header-title">数据统计</view>
+    <view class="header-sub">班级考勤数据分析</view>
+  </view>
+
+  <!-- 班级切换 -->
+  <view class="class-switcher" wx:if="{{classes.length > 1}}">
+    <scroll-view scroll-x class="class-scroll" scroll-into-view="class-{{selectedClassId}}">
+      <view class="class-chip {{selectedClassId === item.id ? 'class-active' : ''}}"
+            wx:for="{{classes}}" wx:key="id" id="class-{{item.id}}"
+            bindtap="switchClass" data-id="{{item.id}}">
+        {{item.name}}
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- KPI 卡片 -->
+  <view class="kpi-row">
+    <view class="kpi-card">
+      <view class="kpi-value">{{ stats.totalStudents || 0 }}</view>
+      <view class="kpi-label">应到人数</view>
+    </view>
+    <view class="kpi-card kpi-green">
+      <view class="kpi-value">{{ stats.attendRate || 0 }}%</view>
+      <view class="kpi-label">出勤率</view>
+    </view>
+    <view class="kpi-card kpi-orange">
+      <view class="kpi-value">{{ stats.totalCheckins || 0 }}</view>
+      <view class="kpi-label">累计签到</view>
+    </view>
+    <view class="kpi-card kpi-red">
+      <view class="kpi-value">{{ stats.abnormalCount || 0 }}</view>
+      <view class="kpi-label">异常人次</view>
+    </view>
+  </view>
+
+  <!-- 趋势图（折线图） -->
+  <view class="section-card">
+    <view class="card-title">出勤趋势</view>
+    <view class="line-chart">
+      <view class="chart-area">
+        <canvas canvas-id="trendCanvas" class="trend-canvas" id="trendCanvas"></canvas>
+      </view>
+      <view class="x-axis">
+        <text class="x-label" wx:for="{{trendData}}" wx:key="date">{{item.date}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 异常分布 -->
+  <view class="section-card">
+    <view class="card-title">异常分布</view>
+    <view class="distribution">
+      <view class="dist-item" wx:for="{{distribution}}" wx:key="name">
+        <view class="dist-dot" style="background: {{item.color}}"></view>
+        <view class="dist-name">{{item.name}}</view>
+        <view class="dist-value {{item.name === '缺勤' ? 'dist-red' : ''}}">{{item.value}}人</view>
+        <view class="dist-percent {{item.name === '缺勤' ? 'dist-percent-red' : ''}}">{{item.percent}}%</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 需关注学生 -->
+  <view class="section-card">
+    <view class="card-title">需关注学生</view>
+    <view wx:if="{{alertStudents.length === 0}}" class="empty-alert">
+      <view class="empty-alert-icon">
+        <view class="icon-user-empty"></view>
+      </view>
+      <view class="empty-alert-text">暂无预警学生</view>
+    </view>
+    <view class="alert-list" wx:else>
+      <view class="alert-item" wx:for="{{alertStudents}}" wx:key="id">
+        <view class="alert-avatar">{{item.name[0]}}</view>
+        <view class="alert-info">
+          <view class="alert-name">{{item.name}}</view>
+          <view class="alert-meta">
+            <text class="tag-red">缺勤 {{item.absentCount}}次</text>
+            <text class="tag-orange" wx:if="{{item.lateCount > 0}}">迟到 {{item.lateCount}}次</text>
+          </view>
+        </view>
+        <view class="alert-rate {{item.attendRate < 80 ? 'rate-danger' : 'rate-warning'}}">
+          {{item.attendRate}}%
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

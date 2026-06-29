@@ -45,9 +45,10 @@
 
       <view wx:for="{{appealList}}" wx:key="id" class="leave-card">
         <view class="leave-top">
-          <view class="leave-type">{{ item.type === 'leave' ? '请假' : '申诉' }}</view>
+          <view class="leave-type">{{ item.type === 'leave' ? '请假' : '缺勤申诉' }}</view>
           <view class="leave-status status-{{item.status}}">{{ item.status === 'pending' ? '待审核' : (item.status === 'approved' ? '已通过' : '已驳回') }}</view>
         </view>
+        <view class="leave-task" wx:if="{{item.task_title}}">任务：{{ item.task_title }}</view>
         <view class="leave-reason">{{ item.reason }}</view>
         <view class="leave-time">提交时间：{{ item.created_at }}</view>
         <view class="leave-review" wx:if="{{item.review_note}}">

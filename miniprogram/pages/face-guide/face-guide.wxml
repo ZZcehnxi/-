@@ -80,7 +80,7 @@
     <view class="locked-hero">
       <!-- 头像 + 认证标签 -->
       <view class="locked-avatar-wrap">
-        <view class="locked-avatar">{{ user.name[0] || '?' }}</view>
+        <view class="locked-avatar">{{ (user.name || '?')[0] }}</view>
         <view class="locked-badge">
           <view class="badge-icon"></view>
           <text>已认证</text>

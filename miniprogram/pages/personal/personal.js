@@ -12,7 +12,7 @@ Page({
   },
 
   onShow() {
-    const userInfo = app.globalData.userInfo || {}
+    const userInfo = app.globalData.user || {}
     this.setData({
       userInfo,
       avatarLetter: (userInfo.name || userInfo.username || '?')[0] || '?'
@@ -25,10 +25,7 @@ Page({
     api.profileInfo({}).then(res => {
       const info = res.data || {}
       this.setData({ userInfo: info })
-      app.globalData.userInfo = info
-      try {
-        wx.setStorageSync('userInfo', info)
-      } catch (e) {}
+      app.globalData.user = { ...app.globalData.user, ...info }
     }).catch(() => {})
   },
 
