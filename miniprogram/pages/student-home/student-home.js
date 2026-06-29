@@ -21,13 +21,21 @@ Page({
   },
 
   async loadClasses() {
-    const res = await app.request('/classroom/myClasses')
-    if (res.code === 0) this.setData({ classes: res.data || [] })
+    try {
+      const res = await app.request('/classroom/myClasses')
+      if (res.code === 0) this.setData({ classes: res.data || [] })
+    } catch (e) {
+      console.error('loadClasses failed:', e)
+    }
   },
 
   async loadStats() {
-    const res = await app.request('/record/personalStats')
-    if (res.code === 0) this.setData({ stats: res.data })
+    try {
+      const res = await app.request('/record/personalStats')
+      if (res.code === 0) this.setData({ stats: res.data })
+    } catch (e) {
+      console.error('loadStats failed:', e)
+    }
   },
 
   switchTab(e) {
@@ -42,10 +50,11 @@ Page({
     try {
       const res = await app.request('/task/list', { pageNum: 1, pageSize: 50, status: 'active' })
       if (res.code === 0) {
-        // 过滤掉已签到/已迟到的任务
         const tasks = (res.data || []).filter(t => !t.my_status || (t.my_status !== 'checked' && t.my_status !== 'late'))
         this.setData({ tasks })
       }
+    } catch (e) {
+      console.error('loadTasks failed:', e)
     } finally {
       this.setData({ loading: false })
     }
@@ -56,6 +65,8 @@ Page({
     try {
       const res = await app.request('/record/myList', { pageNum: 1, pageSize: 20 })
       if (res.code === 0) this.setData({ records: res.data || [] })
+    } catch (e) {
+      console.error('loadRecords failed:', e)
     } finally {
       this.setData({ loading: false })
     }
@@ -76,7 +87,7 @@ Page({
   },
 
   goHome() {
-    wx.redirectTo({ url: '/pages/student-home/student-home' })
+    wx.reLaunch({ url: '/pages/student-home/student-home' })
   },
 
   goAppealSubmit(e) {
@@ -99,7 +110,4 @@ Page({
     })
   },
 
-  statusText(s) {
-    return { checked: '已签到', late: '迟到', absent: '缺勤', leave: '请假' }[s] || s
-  },
 })

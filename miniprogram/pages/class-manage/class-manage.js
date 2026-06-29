@@ -89,7 +89,7 @@ Page({
         wx.showToast({ title: '网络错误', icon: 'none' })
       })
     } else {
-      api.classroomUpdate({ id: editingId, name: formName.trim(), description: formDesc.trim() }).then((res) => {
+      api.classroomUpdate({ id: Number(editingId), name: formName.trim(), description: formDesc.trim() }).then((res) => {
         wx.hideLoading()
         if (res && res.code === 0) {
           wx.showToast({ title: '更新成功', icon: 'success' })
@@ -114,7 +114,7 @@ Page({
       success: (res) => {
         if (res.confirm) {
           wx.showLoading({ title: '删除中...' })
-          api.classroomDelete({ id }).then((res) => {
+          api.classroomDelete({ id: Number(id) }).then((res) => {
             wx.hideLoading()
             if (res && res.code === 0) {
               wx.showToast({ title: '已删除', icon: 'success' })
@@ -159,7 +159,7 @@ Page({
       success: (r) => {
         if (!r.confirm) return
         wx.showLoading({ title: '刷新中...' })
-        api.classroomRefreshCode({ classroom_id: id }).then(res => {
+        api.classroomRefreshCode({ classroom_id: Number(id) }).then(res => {
           if (res.code === 0) {
             wx.showToast({ title: '已刷新', icon: 'success' })
             this.loadClasses()

@@ -255,26 +255,4 @@ Page({
     })
   },
 
-  // Remind unsigned students
-  remindUnsigned() {
-    const that = this
-    wx.showModal({
-      title: '提醒确认',
-      content: '确定要向所有未签到的学生发送提醒通知吗？',
-      confirmColor: '#115E59',
-      async success(res) {
-        if (res.confirm) {
-          wx.showLoading({ title: '发送中...' })
-          try {
-            await api.remind({ task_id: Number(that.data.taskId) })
-            wx.hideLoading()
-            wx.showToast({ title: '提醒已发送', icon: 'success' })
-          } catch (err) {
-            wx.hideLoading()
-            console.error('Remind failed:', err)
-          }
-        }
-      }
-    })
-  }
 })

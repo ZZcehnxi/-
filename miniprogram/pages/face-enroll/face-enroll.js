@@ -142,6 +142,10 @@ Page({
       // 全部完成
       if (d.session_status === 'completed') {
         this.stopUpload()
+        if (this._timer) {
+          clearInterval(this._timer)
+          this._timer = null
+        }
         this.setData({ sessionStatus: 'completed', message: '所有动作已完成！人脸录入成功' })
         wx.vibrateShort()
         setTimeout(() => {
@@ -173,6 +177,11 @@ Page({
   },
 
   onRetry() {
+    this.stopUpload()
+    if (this._timer) {
+      clearInterval(this._timer)
+      this._timer = null
+    }
     this.setData({ elapsed: 0, sessionStatus: 'pending' })
     this.createSession()
   },

@@ -21,8 +21,8 @@
         <text class="info-label">适用班级</text>
         <text class="info-value">{{task.classroom_names}}</text>
       </view>
-      <!-- 签到密码 -->
-      <view wx:if="{{task.checkin_code}}" class="info-row password-row">
+      <!-- 签到密码（已结束则隐藏） -->
+      <view wx:if="{{task.checkin_code && task.status !== 'ended'}}" class="info-row password-row">
         <text class="info-label">签到密码</text>
         <view class="password-area">
           <text class="password-value">{{showPassword ? task.checkin_code : passwordDots}}</text>
@@ -32,8 +32,8 @@
         </view>
       </view>
     </view>
-    <!-- 密码提示 -->
-    <view wx:if="{{task.checkin_code}}" class="password-tip">
+    <!-- 密码提示（已结束则隐藏） -->
+    <view wx:if="{{task.checkin_code && task.status !== 'ended'}}" class="password-tip">
       <text class="tip-icon">💡</text>
       <text class="tip-text">将密码告诉学生，学生输入正确密码即可完成签到</text>
     </view>
@@ -120,10 +120,6 @@
     <view class="action-btn action-outline" bindtap="exportTask">
       <view class="action-icon-sm">📥</view>
       <view class="action-text-sm">导出明细</view>
-    </view>
-    <view class="action-btn action-primary" bindtap="remindUnsigned">
-      <view class="action-icon-sm">🔔</view>
-      <view class="action-text-sm">一键提醒未签</view>
     </view>
   </view>
 </view>

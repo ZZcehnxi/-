@@ -11,7 +11,6 @@ module.exports = {
   // Teacher home
   teacherHome: d => r('/home/teacher', d || {}),
   unsignedList: d => r('/home/unsigned', d),
-  remind: d => r('/home/remind', d),
   noticeList: d => r('/home/noticeList', d),
   noticeRead: d => r('/home/noticeRead', d),
 
