@@ -152,19 +152,23 @@ Page({
   async doMark(studentId) {
     wx.showLoading({ title: '处理中...' })
     try {
-      await api.taskMark({
+      const res = await api.taskMark({
         task_id: Number(this.data.taskId),
         student_id: Number(studentId),
         status: 'checked'
       })
       wx.hideLoading()
-      wx.showToast({ title: '补签成功', icon: 'success' })
-      // Refresh data
-      this.loadDetail()
-      this.loadStats()
-      this.loadRecords()
+      if (res && res.code === 0) {
+        wx.showToast({ title: '补签成功', icon: 'success' })
+        this.loadDetail()
+        this.loadStats()
+        this.loadRecords()
+      } else {
+        wx.showToast({ title: (res && res.message) || '补签失败', icon: 'none' })
+      }
     } catch (err) {
       wx.hideLoading()
+      wx.showToast({ title: '网络错误', icon: 'none' })
       console.error('Mark failed:', err)
     }
   },
@@ -179,14 +183,19 @@ Page({
       success: (res) => {
         if (res.confirm) {
           wx.showLoading({ title: '处理中...' })
-          api.taskRevoke({ record_id: Number(recordId) }).then(() => {
+          api.taskRevoke({ record_id: Number(recordId) }).then((res) => {
             wx.hideLoading()
-            wx.showToast({ title: '已撤销', icon: 'success' })
-            this.loadDetail()
-            this.loadStats()
-            this.loadRecords()
+            if (res && res.code === 0) {
+              wx.showToast({ title: '已撤销', icon: 'success' })
+              this.loadDetail()
+              this.loadStats()
+              this.loadRecords()
+            } else {
+              wx.showToast({ title: (res && res.message) || '撤销失败', icon: 'none' })
+            }
           }).catch((err) => {
             wx.hideLoading()
+            wx.showToast({ title: '网络错误', icon: 'none' })
             console.error('Revoke failed:', err)
           })
         }

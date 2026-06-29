@@ -18,6 +18,7 @@ Page({
     classrooms: [],
     selectedClassrooms: [],
     methods: [
+      { value: 'normal', label: '普通签到', icon: '✅', isSelected: false },
       { value: 'code', label: '签到码', icon: '📝', isSelected: false },
       { value: 'gps', label: '定位', icon: '📍', isSelected: false },
       { value: 'face', label: '人脸识别', icon: '😊', isSelected: false },

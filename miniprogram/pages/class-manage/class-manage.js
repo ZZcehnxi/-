@@ -75,20 +75,32 @@ Page({
 
     wx.showLoading({ title: '提交中...' })
     if (modalType === 'create') {
-      api.classroomCreate({ name: formName.trim(), description: formDesc.trim() }).then(() => {
-        wx.showToast({ title: '创建成功', icon: 'success' })
-        this.hideModal()
-        this.loadClasses()
-      }).catch(() => {}).finally(() => {
+      api.classroomCreate({ name: formName.trim(), description: formDesc.trim() }).then((res) => {
         wx.hideLoading()
+        if (res && res.code === 0) {
+          wx.showToast({ title: '创建成功', icon: 'success' })
+          this.hideModal()
+          this.loadClasses()
+        } else {
+          wx.showToast({ title: (res && res.message) || '创建失败', icon: 'none' })
+        }
+      }).catch(() => {
+        wx.hideLoading()
+        wx.showToast({ title: '网络错误', icon: 'none' })
       })
     } else {
-      api.classroomUpdate({ id: editingId, name: formName.trim(), description: formDesc.trim() }).then(() => {
-        wx.showToast({ title: '更新成功', icon: 'success' })
-        this.hideModal()
-        this.loadClasses()
-      }).catch(() => {}).finally(() => {
+      api.classroomUpdate({ id: editingId, name: formName.trim(), description: formDesc.trim() }).then((res) => {
         wx.hideLoading()
+        if (res && res.code === 0) {
+          wx.showToast({ title: '更新成功', icon: 'success' })
+          this.hideModal()
+          this.loadClasses()
+        } else {
+          wx.showToast({ title: (res && res.message) || '更新失败', icon: 'none' })
+        }
+      }).catch(() => {
+        wx.hideLoading()
+        wx.showToast({ title: '网络错误', icon: 'none' })
       })
     }
   },
@@ -102,11 +114,17 @@ Page({
       success: (res) => {
         if (res.confirm) {
           wx.showLoading({ title: '删除中...' })
-          api.classroomDelete({ id }).then(() => {
-            wx.showToast({ title: '已删除', icon: 'success' })
-            this.loadClasses()
-          }).catch(() => {}).finally(() => {
+          api.classroomDelete({ id }).then((res) => {
             wx.hideLoading()
+            if (res && res.code === 0) {
+              wx.showToast({ title: '已删除', icon: 'success' })
+              this.loadClasses()
+            } else {
+              wx.showToast({ title: (res && res.message) || '删除失败', icon: 'none' })
+            }
+          }).catch(() => {
+            wx.hideLoading()
+            wx.showToast({ title: '网络错误', icon: 'none' })
           })
         }
       }

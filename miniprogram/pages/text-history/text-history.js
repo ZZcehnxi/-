@@ -65,7 +65,8 @@ Page({
     try {
       const params = {
         pageNum: this.data.pageNum,
-        pageSize: this.data.pageSize
+        pageSize: this.data.pageSize,
+        checkin_method: 'text'
       }
 
       // Apply filters
@@ -95,11 +96,6 @@ Page({
         list = rawData.list || rawData.records || rawData.tasks || []
         total = rawData.total || res.totalNum || list.length
       }
-
-      // 只筛选文字打卡方式的任务
-      list = list.filter(item => item.checkin_method === 'text')
-      // 用筛选后的长度作为 total，避免 hasMore 判断错误
-      total = list.length
 
       // Process tasks
       const processed = list.map(item => {
@@ -199,30 +195,5 @@ Page({
         wx.showToast({ title: '导出失败', icon: 'none' })
       }
     })
-  },
-
-  endTask(e) {
-    const id = e.currentTarget.dataset.id
-    const that = this
-    wx.showModal({
-      title: '确认结束',
-      content: '确定要结束此文字打卡任务吗？',
-      confirmColor: '#115E59',
-      success(res) {
-        if (res.confirm) {
-          that.doEndTask(id)
-        }
-      }
-    })
-  },
-
-  async doEndTask(id) {
-    try {
-      await api.taskEnd({ id })
-      wx.showToast({ title: '已结束', icon: 'success' })
-      this.refreshList()
-    } catch (err) {
-      console.error('End task failed:', err)
-    }
   }
 })

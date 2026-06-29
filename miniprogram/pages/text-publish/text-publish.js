@@ -220,24 +220,6 @@ Page({
     wx.navigateTo({ url: '/pages/task-detail/task-detail?id=' + id })
   },
 
-  endTask(e) {
-    const id = e.currentTarget.dataset.id
-    const title = e.currentTarget.dataset.title || '文字打卡'
-    wx.showModal({
-      title: '确认结束',
-      content: `确定结束「${title}」吗？`,
-      confirmColor: '#115E59',
-      success: (res) => {
-        if (res.confirm) {
-          api.taskEnd({ id }).then(() => {
-            wx.showToast({ title: '已结束', icon: 'success' })
-            this.loadTasks()
-          })
-        }
-      }
-    })
-  },
-
   goTextHistory() {
     wx.navigateTo({ url: '/pages/text-history/text-history' })
   }

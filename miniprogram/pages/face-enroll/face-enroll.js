@@ -33,15 +33,20 @@ Page({
 
   onUnload() {
     this.stopUpload()
+    if (this._timer) {
+      clearInterval(this._timer)
+      this._timer = null
+    }
   },
 
   async createSession() {
-    const res = await app.request('/liveness/enroll/create')
-    if (res.code !== 0) {
-      wx.showToast({ title: res.message, icon: 'none' })
-      return
-    }
-    const { session_token, actions, expire_at } = res.data
+    try {
+      const res = await app.request('/liveness/enroll/create')
+      if (res.code !== 0 || !res.data) {
+        wx.showToast({ title: (res && res.message) || '创建会话失败', icon: 'none' })
+        return
+      }
+      const { session_token, actions, expire_at } = res.data
     const stepStatus = actions.map((_, i) => i === 0 ? 'active' : 'pending')
     const first = ACTION_MAP[actions[0]] || {}
     this.setData({
@@ -56,6 +61,10 @@ Page({
     this.startCamera()
     this.startUpload()
     this.startTimer()
+    } catch (err) {
+      wx.showToast({ title: '网络错误', icon: 'none' })
+      console.error('createSession failed:', err)
+    }
   },
 
   startCamera() {

@@ -39,10 +39,12 @@ const sceneMap = {
 }
 
 const methodMap = {
+  normal: '普通签到',
   code: '签到码签到',
   gps: '定位签到',
   face: '人脸识别',
-  both: '定位+人脸'
+  both: '定位+人脸',
+  text: '文字打卡'
 }
 
 module.exports = {

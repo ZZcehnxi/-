@@ -4,27 +4,25 @@
 
   <!-- 顶部 -->
   <view class="hero">
-    <view class="hero-top">
-      <view>
-        <view class="hero-title">文字打卡</view>
-        <view class="hero-sub">发布文字打卡任务，学生提交文字内容</view>
-      </view>
-      <view class="hero-btn" bindtap="showCreateForm">
-        <view class="hero-btn-icon">+</view>
-        <view class="hero-btn-text">新建</view>
-      </view>
-    </view>
+    <view class="hero-title">文字打卡</view>
+    <view class="hero-sub">发布文字打卡任务，学生提交文字内容</view>
   </view>
 
-  <!-- 搜索栏 -->
-  <view class="search-card">
-    <view class="search-icon-wrap"><view class="icon-search"></view></view>
-    <input class="search-input" placeholder="搜索文字打卡任务" placeholder-style="color:#A0B8B6" value="{{keyword}}" bindinput="onSearch" />
+  <!-- 操作区域：新建 + 搜索 -->
+  <view class="action-bar">
+    <view class="action-create" bindtap="showCreateForm">
+      <view class="create-icon">+</view>
+      <view class="create-text">新建文字打卡</view>
+    </view>
+    <view class="search-row">
+      <view class="search-icon-wrap"><view class="icon-search"></view></view>
+      <input class="search-input" placeholder="搜索任务标题" placeholder-style="color:#A0B8B6" value="{{keyword}}" bindinput="onSearch" />
+    </view>
   </view>
 
   <!-- 任务列表 -->
   <view wx:if="{{filteredTasks.length > 0}}">
-    <view wx:for="{{filteredTasks}}" wx:key="id" class="task-card">
+    <view wx:for="{{filteredTasks}}" wx:key="id" class="task-card" bindtap="viewDetail" data-id="{{item.id}}">
       <view class="task-top">
         <view class="task-title">{{item.title}}</view>
         <view class="task-tag tag-{{item.status}}">{{ item.status === 'active' ? '进行中' : (item.status === 'ended' ? '已结束' : '未开始') }}</view>
@@ -34,15 +32,17 @@
         <view class="task-info-item">⏰ {{ item.timeRange }}</view>
         <view class="task-info-item" wx:if="{{item.classroom_names}}">🏫 {{ item.classroom_names }}</view>
       </view>
-      <view class="task-stats" wx:if="{{item.status === 'active'}}">
-        <view class="ts-item ts-green">已签 {{ item.signed || 0 }}</view>
-        <view class="ts-item ts-red">未签 {{ item.unsigned || 0 }}</view>
-        <view class="ts-item ts-gray">共 {{ item.total || 0 }} 人</view>
+      <!-- 签到进度条 -->
+      <view class="progress-wrap" wx:if="{{item.total > 0}}">
+        <view class="progress-top">
+          <text class="progress-label">签到进度</text>
+          <text class="progress-num">{{ item.signed || 0 }} / {{ item.total }} 人</text>
+        </view>
+        <view class="progress-bar">
+          <view class="progress-fill" style="width: {{ item.total > 0 ? (item.signed / item.total * 100) : 0 }}%"></view>
+        </view>
       </view>
-      <view class="task-actions">
-        <view class="task-action-btn btn-warn" wx:if="{{item.status === 'active'}}" catchtap="endTask" data-id="{{item.id}}" data-title="{{item.title}}">结束打卡</view>
-        <view class="task-action-btn" catchtap="viewDetail" data-id="{{item.id}}">查看明细</view>
-      </view>
+      <view wx:if="{{item.total === 0}}" class="progress-empty">暂无签到数据</view>
     </view>
   </view>
 

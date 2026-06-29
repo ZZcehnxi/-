@@ -21,9 +21,15 @@ Page({
   },
 
   onLoad(opt) {
+    const taskId = Number(opt.id)
+    if (!taskId || isNaN(taskId)) {
+      wx.showToast({ title: '参数错误', icon: 'none' })
+      setTimeout(() => wx.navigateBack(), 1500)
+      return
+    }
     const method = opt.method || 'code'
     this.setData({
-      taskId: Number(opt.id),
+      taskId,
       title: decodeURIComponent(opt.title || '签到'),
       method,
     })
@@ -31,6 +37,9 @@ Page({
     if (method === 'face' || method === 'both') this.checkFace()
     if (method === 'text') {
       this.loadTaskRequirement()
+      this.checkAlreadySigned()
+    }
+    if (method === 'normal') {
       this.checkAlreadySigned()
     }
   },

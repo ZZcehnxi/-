@@ -5,14 +5,16 @@
   <!-- Header area -->
   <view class="header-bg">
     <view class="header-icon">
-      <view wx:if="{{method === 'code'}}" class="icon-key"></view>
+      <view wx:if="{{method === 'normal'}}" class="icon-check"></view>
+      <view wx:elif="{{method === 'code'}}" class="icon-key"></view>
       <view wx:elif="{{method === 'gps'}}" class="icon-pin"></view>
       <view wx:elif="{{method === 'face'}}" class="icon-person"></view>
       <view wx:else class="icon-lock"></view>
     </view>
     <view class="header-title">{{ title }}</view>
     <view class="header-sub">
-      <text wx:if="{{method === 'code'}}">签到码签到</text>
+      <text wx:if="{{method === 'normal'}}">普通签到</text>
+      <text wx:elif="{{method === 'code'}}">签到码签到</text>
       <text wx:elif="{{method === 'gps'}}">定位签到</text>
       <text wx:elif="{{method === 'face'}}">人脸识别签到</text>
       <text wx:elif="{{method === 'text'}}">文字打卡</text>
@@ -21,6 +23,11 @@
   </view>
 
   <view class="content-area">
+
+    <!-- Normal sign-in -->
+    <view class="card" wx:if="{{method === 'normal'}}">
+      <view class="normal-tip">点击下方按钮即可完成签到</view>
+    </view>
 
     <!-- Check code -->
     <view class="card" wx:if="{{method === 'code'}}">

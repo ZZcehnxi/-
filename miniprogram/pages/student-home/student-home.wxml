@@ -90,7 +90,7 @@
       <view class="task-body">
         <view class="task-title">{{ item.title }}</view>
         <view class="task-meta">
-          <text class="task-tag">{{ item.checkin_method === 'both' ? '定位+人脸' : (item.checkin_method === 'gps' ? '定位' : (item.checkin_method === 'face' ? '人脸' : (item.checkin_method === 'text' ? '文字打卡' : '签到码'))) }}</text>
+          <text class="task-tag">{{ item.checkin_method === 'normal' ? '普通签到' : (item.checkin_method === 'both' ? '定位+人脸' : (item.checkin_method === 'gps' ? '定位' : (item.checkin_method === 'face' ? '人脸' : (item.checkin_method === 'text' ? '文字打卡' : '签到码')))) }}</text>
           <text class="task-course">{{ item.course_name || '通用' }}</text>
         </view>
         <view class="task-teacher">

@@ -47,6 +47,9 @@
 }
 .card-label { font-size: 28rpx; font-weight: 700; color: #264653; margin-bottom: 20rpx; }
 
+/* Normal sign-in */
+.normal-tip { text-align: center; font-size: 30rpx; color: #26A69A; padding: 32rpx 0; font-weight: 600; }
+
 /* Check code */
 .code-box {
   background: rgba(168,230,207,.2);

@@ -36,7 +36,7 @@
 
   <!-- Task list -->
   <view wx:if="{{tasks.length > 0}}">
-    <view class="task-card" wx:for="{{tasks}}" wx:key="id">
+    <view class="task-card" wx:for="{{tasks}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
       <!-- Task header -->
       <view class="task-header">
         <view class="task-title-row">
@@ -58,25 +58,16 @@
           <text class="info-icon">⏰</text>
           <text class="info-text">{{item.start_time}} ~ {{item.end_time}}</text>
         </view>
-        <view wx:if="{{item.signed_count !== undefined}}" class="info-item">
-          <text class="info-icon">📊</text>
-          <text class="info-text">已签 {{item.signed_count}} / 未签 {{item.unsigned_count}}</text>
-        </view>
       </view>
 
-      <!-- Action buttons -->
-      <view class="task-actions">
-        <view class="action-btn" bindtap="goDetail" data-id="{{item.id}}">
-          <text class="action-icon">📄</text>
-          <text class="action-text">查看明细</text>
+      <!-- 签到进度条 -->
+      <view class="progress-wrap" wx:if="{{item.total_students > 0 || item.signed_count > 0}}">
+        <view class="progress-top">
+          <text class="progress-label">签到进度</text>
+          <text class="progress-num">{{ item.signed_count || 0 }} / {{ item.total_students || 0 }} 人</text>
         </view>
-        <view class="action-btn" bindtap="exportTask" data-id="{{item.id}}">
-          <text class="action-icon">📥</text>
-          <text class="action-text">导出</text>
-        </view>
-        <view wx:if="{{item.status === 'active'}}" class="action-btn action-danger" bindtap="endTask" data-id="{{item.id}}">
-          <text class="action-icon">⏹</text>
-          <text class="action-text">结束</text>
+        <view class="progress-bar">
+          <view class="progress-fill" style="width: {{ item.total_students > 0 ? (item.signed_count / item.total_students * 100) : 0 }}%"></view>
         </view>
       </view>
     </view>
