@@ -5,7 +5,7 @@
   <!-- Header -->
   <view class="header-bg">
     <view class="user-row">
-      <view class="user-avatar">{{ (user.name || '?')[0] }}</view>
+      <view class="user-avatar">{{ avatarLetter }}</view>
       <view class="user-info">
         <view class="user-name">{{ user.name || '-' }}</view>
         <view class="user-meta">{{ user.student_id || '' }} · {{ user.class_name || '' }}</view>

@@ -3,6 +3,7 @@ const app = getApp()
 Page({
   data: {
     user: {},
+    avatarLetter: '?',
     profile: null,
     hasFace: false,
     classes: [],
@@ -14,7 +15,11 @@ Page({
   },
 
   onShow() {
-    this.setData({ user: app.globalData.user || {} })
+    const user = app.globalData.user || {}
+    this.setData({
+      user,
+      avatarLetter: (user.name || '?')[0] || '?',
+    })
     this.loadProfile()
     this.loadFaceStatus()
     this.loadClasses()

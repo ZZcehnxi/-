@@ -2,6 +2,8 @@ const app = getApp()
 
 Page({
   data: {
+    user: {},
+    avatarLetter: '?',
     hasFace: false,
     faceStatus: 'none',
     showResetSheet: false,
@@ -10,6 +12,11 @@ Page({
   },
 
   onShow() {
+    const user = app.globalData.user || {}
+    this.setData({
+      user,
+      avatarLetter: (user.name || '?')[0] || '?',
+    })
     this.checkFace()
   },
 
