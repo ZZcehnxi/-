@@ -2,8 +2,8 @@
   <view class="back-btn" bindtap="goBack">←</view>
 
   <view class="header-bg">
-    <view class="header-title">提前请假</view>
-    <view class="header-sub">选择班级和时间段，提交后等待老师审核</view>
+    <view class="header-title">{{ editId ? '修改请假' : '提前请假' }}</view>
+    <view class="header-sub">{{ editId ? '修改后重新提交审核' : '选择班级和时间段，提交后等待老师审核' }}</view>
   </view>
 
   <view class="content-area">
@@ -51,6 +51,6 @@
       <view class="form-count">{{ reason.length }}/200</view>
     </view>
 
-    <button class="btn-submit" loading="{{loading}}" bindtap="onSubmit">提交申请</button>
+    <button class="btn-submit" loading="{{loading}}" bindtap="onSubmit">{{ editId ? '保存修改' : '提交申请' }}</button>
   </view>
 </view>

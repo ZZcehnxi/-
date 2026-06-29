@@ -1,0 +1,70 @@
+<view class="page">
+  <view class="back-btn" bindtap="goBack">←</view>
+
+  <!-- Loading -->
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <view class="loading-spinner"></view>
+    <view class="loading-text">加载中...</view>
+  </view>
+
+  <!-- 加载失败 -->
+  <view wx:elif="{{loadError}}" class="loading-wrap">
+    <view class="empty-text" style="color:#DC2626;">加载失败，请稍后重试</view>
+    <view class="empty-action" bindtap="onShow" style="margin-top:24rpx;">重试</view>
+  </view>
+
+  <view class="content-area" wx:elif="{{detail}}">
+    <!-- 状态头部 -->
+    <view class="status-header status-bg-{{detail.status}}">
+      <view class="status-icon-wrap">
+        <view class="status-icon si-{{detail.status}}"></view>
+      </view>
+      <view class="status-text">{{ detail.status === 'pending' ? '审批中' : (detail.status === 'approved' ? '已通过' : (detail.status === 'rejected' ? '已驳回' : '已撤销')) }}</view>
+      <view class="status-sub" wx:if="{{detail.status === 'pending'}}">等待老师审核</view>
+      <view class="status-sub" wx:elif="{{detail.reviewed_at}}">处理于 {{ detail.reviewed_at }}</view>
+    </view>
+
+    <!-- 请假信息 -->
+    <view class="info-card">
+      <view class="card-title">请假信息</view>
+      <view class="info-row">
+        <text class="info-label">班级</text>
+        <text class="info-value">{{ detail.classroom_name || '-' }}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">审核老师</text>
+        <text class="info-value">{{ detail.teacher_name || '-' }}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">开始时间</text>
+        <text class="info-value">{{ detail.start_time || '-' }}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">结束时间</text>
+        <text class="info-value">{{ detail.end_time || '-' }}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">提交时间</text>
+        <text class="info-value">{{ detail.created_at || '-' }}</text>
+      </view>
+    </view>
+
+    <!-- 请假原因 -->
+    <view class="info-card">
+      <view class="card-title">请假原因</view>
+      <view class="reason-text">{{ detail.reason || '未填写' }}</view>
+    </view>
+
+    <!-- 审核意见 -->
+    <view wx:if="{{detail.review_note}}" class="info-card">
+      <view class="card-title">审核意见</view>
+      <view class="review-note">{{ detail.review_note }}</view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view wx:if="{{detail.status === 'pending'}}" class="action-area">
+      <button class="btn-edit" bindtap="onEdit">修改请假</button>
+      <button class="btn-revoke" bindtap="onRevoke">撤销申请</button>
+    </view>
+  </view>
+</view>

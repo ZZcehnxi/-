@@ -38,13 +38,19 @@
       </view>
     </view>
 
+    <!-- Loading -->
+    <view wx:if="{{loading && records.length === 0}}" class="loading-wrap" style="text-align:center;padding:80rpx 0;">
+      <view class="loading-spinner" style="width:40rpx;height:40rpx;border:4rpx solid rgba(38,166,154,.2);border-top-color:#26A69A;border-radius:50%;animation:spin 0.8s linear infinite;margin:0 auto;"></view>
+      <view style="font-size:24rpx;color:#A0B8B6;margin-top:12rpx;">加载中...</view>
+    </view>
+
     <!-- Records list -->
-    <view wx:if="{{records.length === 0 && !loading}}" class="empty">
+    <view wx:elif="{{records.length === 0}}" class="empty">
       <view class="empty-icon"><view class="icon-clipboard" style="width:48rpx;height:60rpx;"></view></view>
       <view class="empty-text">暂无签到记录</view>
     </view>
 
-    <view wx:for="{{records}}" wx:key="id" class="record-card">
+    <view wx:for="{{records}}" wx:key="id" class="record-card" bindtap="goDetail" data-record="{{item}}">
       <view class="record-dot dot-{{item.status}}"></view>
       <view class="record-body">
         <view class="record-top">

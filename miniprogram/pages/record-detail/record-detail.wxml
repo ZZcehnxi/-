@@ -1,0 +1,88 @@
+<view class="page">
+  <!-- 返回键 -->
+  <view class="back-btn" bindtap="goBack">←</view>
+
+  <view class="content-area" wx:if="{{record}}">
+    <!-- 状态头部 -->
+    <view class="status-header status-bg-{{record.status}}">
+      <view class="status-icon-wrap">
+        <view class="status-icon si-{{record.status}}"></view>
+      </view>
+      <view class="status-text">{{ record.status === 'checked' ? '已签到' : (record.status === 'late' ? '迟到' : (record.status === 'leave' ? '请假' : '缺勤')) }}</view>
+      <view class="status-time" wx:if="{{record.checkin_time}}">{{ record.checkin_time }}</view>
+    </view>
+
+    <!-- 任务信息 -->
+    <view class="info-card">
+      <view class="card-title">任务信息</view>
+      <view class="info-row">
+        <text class="info-label">任务名称</text>
+        <text class="info-value">{{ record.task_title || '-' }}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">课程</text>
+        <text class="info-value">{{ record.course_name || '通用' }}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">签到方式</text>
+        <text class="info-value">{{ record.method === 'code' ? '签到码' : (record.method === 'gps' ? 'GPS定位' : (record.method === 'face' ? '人脸识别' : (record.method === 'both' ? '定位+人脸' : (record.method === 'text' ? '文字打卡' : record.method || '-')))) }}</text>
+      </view>
+    </view>
+
+    <!-- 签到凭证 -->
+    <view class="info-card" wx:if="{{record.photo || record.text_content || record.gps_lat}}">
+      <view class="card-title">签到凭证</view>
+
+      <!-- 拍照凭证 -->
+      <view wx:if="{{record.photo}}" class="proof-section">
+        <view class="proof-label">拍照凭证</view>
+        <image class="proof-photo" src="{{record.photo}}" mode="widthFix" bindtap="previewPhoto" />
+      </view>
+
+      <!-- 文字打卡内容 -->
+      <view wx:if="{{record.text_content}}" class="proof-section">
+        <view class="proof-label">打卡内容</view>
+        <view class="proof-text">{{ record.text_content }}</view>
+      </view>
+
+      <!-- GPS位置 -->
+      <view wx:if="{{record.gps_lat}}" class="proof-section">
+        <view class="proof-label">签到位置</view>
+        <view class="proof-gps">纬度 {{ record.gps_lat }}，经度 {{ record.gps_lng }}</view>
+      </view>
+    </view>
+
+    <!-- 状态时间线 -->
+    <view class="info-card">
+      <view class="card-title">状态记录</view>
+      <view wx:if="{{loading}}" class="loading-wrap">
+        <view class="loading-spinner"></view>
+      </view>
+      <view wx:elif="{{timeline.length === 0}}" class="empty-timeline">暂无状态变更记录</view>
+      <view wx:else class="timeline">
+        <view wx:for="{{timeline}}" wx:key="id" class="tl-item">
+          <view class="tl-dot dot-{{item.to_status}}"></view>
+          <view class="tl-line" wx:if="{{index < timeline.length - 1}}"></view>
+          <view class="tl-content">
+            <view class="tl-status">
+              <text wx:if="{{item.from_status}}" class="tl-from">{{ item.from_status === 'checked' ? '已签到' : (item.from_status === 'late' ? '迟到' : (item.from_status === 'absent' ? '缺勤' : item.from_status)) }}</text>
+              <text wx:if="{{item.from_status}}" class="tl-arrow"> → </text>
+              <text class="tl-to">{{ item.to_status === 'checked' ? '已签到' : (item.to_status === 'late' ? '迟到' : (item.to_status === 'absent' ? '缺勤' : item.to_status)) }}</text>
+            </view>
+            <view class="tl-reason" wx:if="{{item.reason}}">{{ item.reason }}</view>
+            <view class="tl-meta">
+              <text class="tl-operator">{{ item.operator === 'system' ? '系统' : (item.operator === 'student' ? '学生' : (item.operator === 'teacher' ? '教师' : item.operator)) }}</text>
+              <text class="tl-dot-sep">·</text>
+              <text class="tl-time">{{ item.time }}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 缺勤申诉按钮 -->
+    <view wx:if="{{record.status === 'absent'}}" class="appeal-area">
+      <button class="btn-appeal" bindtap="goAppeal">提交缺勤申诉</button>
+    </view>
+  </view>
+</view>

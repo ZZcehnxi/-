@@ -28,7 +28,9 @@
     "pages/change-pwd/change-pwd",
     "pages/security/security",
     "pages/class-members/class-members",
-    "pages/class-my/class-my"
+    "pages/class-my/class-my",
+    "pages/record-detail/record-detail",
+    "pages/leave-detail/leave-detail"
   ],
   "window": {
     "navigationBarBackgroundColor": "#115E59",

@@ -54,6 +54,25 @@ Page({
     this.loadRecords()
   },
 
+  goDetail(e) {
+    const r = e.currentTarget.dataset.record
+    const qs = [
+      `id=${r.id}`,
+      `task_id=${r.task_id}`,
+      `task_title=${encodeURIComponent(r.task_title || '')}`,
+      `course_name=${encodeURIComponent(r.course_name || '')}`,
+      `status=${r.status || ''}`,
+      `checkin_time=${r.checkin_time || ''}`,
+      `method=${r.method || ''}`,
+      `text_content=${encodeURIComponent(r.text_content || '')}`,
+      `photo=${r.photo || ''}`,
+      `gps_lat=${r.gps_lat || ''}`,
+      `gps_lng=${r.gps_lng || ''}`,
+      `note=${r.note || ''}`,
+    ].join('&')
+    wx.navigateTo({ url: `/pages/record-detail/record-detail?${qs}` })
+  },
+
   goAppeal(e) {
     const { id, title } = e.currentTarget.dataset
     wx.navigateTo({ url: `/pages/appeal-submit/appeal-submit?task_id=${id}&title=${encodeURIComponent(title || '')}&type=appeal` })

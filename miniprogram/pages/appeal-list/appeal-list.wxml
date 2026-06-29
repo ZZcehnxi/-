@@ -3,58 +3,125 @@
 
   <view class="header-bg">
     <view class="header-title">我的请假</view>
-    <view class="header-sub">查看请假申请审批状态</view>
+    <view class="header-sub">提交请假、查看审批进度</view>
   </view>
 
   <view class="content-area">
     <!-- Tab 切换 -->
     <view class="tab-bar">
-      <view class="tab-item {{ activeTab === 'leave' ? 'tab-active' : '' }}" bindtap="switchTab" data-v="leave">提前请假</view>
-      <view class="tab-item {{ activeTab === 'appeal' ? 'tab-active' : '' }}" bindtap="switchTab" data-v="appeal">事后申诉</view>
+      <view class="tab-item {{ activeTab === 'pending' ? 'tab-active' : '' }}" bindtap="switchTab" data-v="pending">
+        审批中
+        <view class="tab-badge" wx:if="{{pendingList.length > 0}}">{{pendingList.length}}</view>
+      </view>
+      <view class="tab-item {{ activeTab === 'record' ? 'tab-active' : '' }}" bindtap="switchTab" data-v="record">请假记录</view>
     </view>
 
-    <!-- 提前请假 -->
-    <block wx:if="{{ activeTab === 'leave' }}">
-      <view class="submit-btn" bindtap="goSubmitLeave">+ 提交提前请假</view>
+    <!-- ===== Tab 1: 审批中 ===== -->
+    <block wx:if="{{ activeTab === 'pending' }}">
+      <view class="submit-btn" bindtap="goSubmit">+ 提交请假</view>
 
-      <view wx:if="{{leaveList.length === 0 && !loading}}" class="empty">
-        <view class="empty-icon"><view class="icon-clipboard" style="width:48rpx;height:60rpx;"></view></view>
-        <view class="empty-text">暂无请假记录</view>
+      <!-- Loading -->
+      <view wx:if="{{pendingLoading}}" class="loading-wrap">
+        <view class="loading-spinner"></view>
+        <view class="loading-text">加载中...</view>
       </view>
 
-      <view wx:for="{{leaveList}}" wx:key="id" class="leave-card">
-        <view class="leave-top">
-          <view class="leave-type">提前请假</view>
-          <view class="leave-status status-{{item.status}}">{{ item.status === 'pending' ? '待审核' : (item.status === 'approved' ? '已通过' : '已驳回') }}</view>
+      <!-- 空状态 -->
+      <view wx:elif="{{pendingList.length === 0}}" class="empty">
+        <view class="empty-illustration">
+          <view class="empty-circle-lg">
+            <view class="icon-check-big"></view>
+          </view>
         </view>
-        <view class="leave-time">{{ item.start_time }} ~ {{ item.end_time }}</view>
-        <view class="leave-reason">{{ item.reason }}</view>
-        <view class="leave-review" wx:if="{{item.review_note}}">
-          <view class="review-label">审核意见</view>
-          <view class="review-text">{{ item.review_note }}</view>
+        <view class="empty-title">暂无正在进行的审批</view>
+        <view class="empty-sub">所有请假申请都已处理完毕</view>
+        <view class="empty-action" bindtap="goSubmit">去请假</view>
+      </view>
+
+      <!-- 列表 -->
+      <view wx:else>
+        <view wx:for="{{pendingList}}" wx:key="id" class="leave-card" bindtap="goDetail" data-id="{{item.id}}">
+          <view class="card-top">
+            <view class="card-left">
+              <view class="card-class">{{ item.classroom_name || '未知班级' }}</view>
+              <view class="card-title">{{ item.reason || '请假' }}</view>
+            </view>
+            <view class="status-tag status-pending">审批中</view>
+          </view>
+          <view class="card-time">
+            <text class="time-icon">📅</text>
+            {{ item.start_time }} ~ {{ item.end_time }}
+          </view>
+          <view class="card-bottom">
+            <view class="card-created">提交于 {{ item.created_at }}</view>
+            <view class="card-actions">
+              <view class="btn-edit" catchtap="onEdit" data-id="{{item.id}}">编辑</view>
+              <view class="btn-revoke" catchtap="onRevoke" data-id="{{item.id}}">撤销</view>
+            </view>
+          </view>
         </view>
       </view>
     </block>
 
-    <!-- 事后申诉 -->
-    <block wx:if="{{ activeTab === 'appeal' }}">
-      <view wx:if="{{appealList.length === 0 && !loading}}" class="empty">
-        <view class="empty-icon"><view class="icon-clipboard" style="width:48rpx;height:60rpx;"></view></view>
-        <view class="empty-text">暂无申诉记录</view>
+    <!-- ===== Tab 2: 请假记录 ===== -->
+    <block wx:if="{{ activeTab === 'record' }}">
+      <!-- 搜索栏 -->
+      <view class="search-bar">
+        <view class="search-icon"></view>
+        <input class="search-input" placeholder="搜索请假原因" placeholder-style="color:#A0B8B6" value="{{keyword}}" bindinput="onSearchInput" bindconfirm="onSearch" />
+        <view class="search-clear" wx:if="{{keyword}}" bindtap="onClearSearch">✕</view>
       </view>
 
-      <view wx:for="{{appealList}}" wx:key="id" class="leave-card">
-        <view class="leave-top">
-          <view class="leave-type">{{ item.type === 'leave' ? '请假' : '缺勤申诉' }}</view>
-          <view class="leave-status status-{{item.status}}">{{ item.status === 'pending' ? '待审核' : (item.status === 'approved' ? '已通过' : '已驳回') }}</view>
+      <!-- 筛选器 -->
+      <view class="filter-chips">
+        <view class="chip {{ statusFilter === '' ? 'chip-active' : '' }}" bindtap="onStatusFilter" data-v="">全部</view>
+        <view class="chip {{ statusFilter === 'approved' ? 'chip-active' : '' }}" bindtap="onStatusFilter" data-v="approved">已通过</view>
+        <view class="chip {{ statusFilter === 'rejected' ? 'chip-active' : '' }}" bindtap="onStatusFilter" data-v="rejected">已驳回</view>
+        <view class="chip {{ statusFilter === 'cancelled' ? 'chip-active' : '' }}" bindtap="onStatusFilter" data-v="cancelled">已撤销</view>
+      </view>
+
+      <!-- Loading -->
+      <view wx:if="{{recordLoading && recordList.length === 0}}" class="loading-wrap">
+        <view class="loading-spinner"></view>
+      </view>
+
+      <!-- 空状态 -->
+      <view wx:elif="{{recordList.length === 0}}" class="empty">
+        <view class="empty-illustration">
+          <view class="empty-circle-lg">
+            <view class="icon-clipboard" style="width:48rpx;height:60rpx;"></view>
+          </view>
         </view>
-        <view class="leave-task" wx:if="{{item.task_title}}">任务：{{ item.task_title }}</view>
-        <view class="leave-reason">{{ item.reason }}</view>
-        <view class="leave-time">提交时间：{{ item.created_at }}</view>
-        <view class="leave-review" wx:if="{{item.review_note}}">
-          <view class="review-label">审核意见</view>
-          <view class="review-text">{{ item.review_note }}</view>
+        <view class="empty-title">暂无请假记录</view>
+        <view class="empty-sub">需要请假时点击上方"提交请假"</view>
+      </view>
+
+      <!-- 列表 -->
+      <view wx:else>
+        <view wx:for="{{recordList}}" wx:key="id" class="leave-card" bindtap="goDetail" data-id="{{item.id}}">
+          <view class="card-top">
+            <view class="card-left">
+              <view class="card-class">{{ item.classroom_name || '未知班级' }}</view>
+              <view class="card-title">{{ item.reason || '请假' }}</view>
+            </view>
+            <view class="status-tag status-{{item.status}}">{{ item.status === 'approved' ? '已通过' : (item.status === 'rejected' ? '已驳回' : (item.status === 'cancelled' ? '已撤销' : '审批中')) }}</view>
+          </view>
+          <view class="card-time">
+            <text class="time-icon">📅</text>
+            {{ item.start_time }} ~ {{ item.end_time }}
+          </view>
+          <view class="card-bottom">
+            <view class="card-created">提交于 {{ item.created_at }}</view>
+            <view wx:if="{{item.status === 'pending'}}" class="btn-revoke" catchtap="onRevoke" data-id="{{item.id}}">撤销</view>
+          </view>
         </view>
+
+        <!-- 加载更多 -->
+        <view wx:if="{{hasMore}}" class="load-more" bindtap="loadMore">
+          <text wx:if="{{recordLoading}}">加载中...</text>
+          <text wx:else>加载更多</text>
+        </view>
+        <view wx:else class="load-end">— 没有更多了 —</view>
       </view>
     </block>
   </view>
