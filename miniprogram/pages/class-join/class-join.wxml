@@ -1,10 +1,11 @@
+<wxs src="./class-join.wxs" module="f" />
+
 <view class="page">
-  <!-- Back button -->
   <view class="back-btn" bindtap="goBack">←</view>
 
   <view class="header-bg">
     <view class="header-title">加入班级</view>
-    <view class="header-sub">浏览并加入你所在的班级</view>
+    <view class="header-sub">输入班级邀请码加入</view>
   </view>
 
   <view class="content-area">
@@ -21,12 +22,31 @@
           <view class="class-meta">教师：{{ item.teacher_name }} · {{ item.member_count || 0 }} 人</view>
         </view>
       </view>
-      <button class="btn-join {{myClassIds.indexOf(item.id) !== -1 ? 'btn-joined' : ''}}"
-              disabled="{{myClassIds.indexOf(item.id) !==-1}}"
-              loading="{{joining === item.id}}"
-              bindtap="onJoin" data-id="{{item.id}}" data-name="{{item.name}}">
-        {{ myClassIds.indexOf(item.id) !== -1 ? '已加入' : '加入' }}
-      </button>
+      <block wx:if="{{f.isInList(item.id, myClassIds)}}">
+        <button class="btn-join btn-joined" disabled>已加入</button>
+      </block>
+      <block wx:else>
+        <button class="btn-join"
+                loading="{{joining === item.id}}"
+                bindtap="onJoin" data-id="{{item.id}}" data-name="{{item.name}}">
+          加入
+        </button>
+      </block>
+    </view>
+  </view>
+</view>
+
+<!-- 邀请码弹窗 -->
+<view wx:if="{{showCodeModal}}" class="modal-mask" bindtap="hideCodeModal">
+  <view class="modal-body" catchtap="preventBubble">
+    <view class="modal-title">加入「{{joinClassName}}」</view>
+    <view class="modal-desc">请输入该班级的邀请码</view>
+    <input class="code-input" placeholder="请输入6位邀请码" placeholder-style="color:#B0BEC5"
+           value="{{inviteCode}}" bindinput="onCodeInput" maxlength="8" focus="{{showCodeModal}}" />
+    <view class="modal-actions">
+      <view class="modal-btn modal-cancel" bindtap="hideCodeModal">取消</view>
+      <view class="modal-btn modal-confirm" bindtap="submitJoin"
+            style="opacity: {{inviteCode ? 1 : 0.5}}">确认加入</view>
     </view>
   </view>
 </view>

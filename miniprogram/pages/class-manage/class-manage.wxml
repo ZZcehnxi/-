@@ -28,6 +28,13 @@
         <view class="class-count">{{ item.member_count || 0 }} 人</view>
       </view>
       <view class="class-desc" wx:if="{{item.description}}">{{ item.description }}</view>
+      <!-- 邀请码 -->
+      <view class="invite-code-row" wx:if="{{item.invite_code}}">
+        <text class="invite-label">邀请码：</text>
+        <text class="invite-code">{{ item.invite_code }}</text>
+        <view class="invite-btn" bindtap="copyCode" data-code="{{item.invite_code}}">复制</view>
+        <view class="invite-btn invite-btn-refresh" bindtap="refreshCode" data-id="{{item.id}}">刷新</view>
+      </view>
       <view class="class-divider"></view>
       <view class="class-actions">
         <view class="action-link" bindtap="goStudents" data-id="{{item.id}}">查看成员 ›</view>
