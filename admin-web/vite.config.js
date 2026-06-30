@@ -1,23 +1,34 @@
-import { defineConfig, loadEnv } from 'vite'
+import { fileURLToPath, URL } from 'node:url'
+import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
+import AutoImport from 'unplugin-auto-import/vite'
+import Components from 'unplugin-vue-components/vite'
+import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
 
-// 后端地址从环境变量读取（各人配各人的 .env.local，互不冲突）
-// 默认 localhost:8080（后端和前端在同一台电脑时）
-export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, process.cwd(), '')
-  const apiTarget = env.VITE_API_TARGET || 'http://localhost:8080'
-  return {
-    plugins: [vue()],
-    server: {
-      host: '0.0.0.0',   // 对外开放，局域网内其他电脑可访问
-      port: 5173,
-      proxy: {
-        '/api': {
-          target: apiTarget,
-          changeOrigin: true,
-          rewrite: (path) => path.replace(/^\/api/, ''),
-        },
-      },
-    },
+// https://vitejs.dev/config/
+export default defineConfig({
+  plugins: [
+    vue(),
+    // Element Plus 组件 / API 按需自动引入，无需手动 import
+    AutoImport({ resolvers: [ElementPlusResolver()] }),
+    Components({ resolvers: [ElementPlusResolver()] })
+  ],
+  resolve: {
+    alias: {
+      '@': fileURLToPath(new URL('./src', import.meta.url))
+    }
+  },
+  server: {
+    port: 5173,
+    open: true,
+    proxy: {
+      // 把 /api 前缀的请求转发到后端，去掉 /api 前缀。无需关心跨域。
+      // 后端在同组同学的电脑上（局域网 IP），如对方 IP 变了改这里即可。
+      '/api': {
+        target: 'http://192.168.232.167:8080',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/api/, '')
+      }
+    }
   }
 })

@@ -1,8 +1,8 @@
 {
   "name": "admin-web",
-  "version": "1.0.0",
-  "description": "考勤系统管理平台",
   "private": true,
+  "version": "1.0.0",
+  "description": "同勤课堂考勤系统 - 管理员网页端",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -10,16 +10,19 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "vue": "^3.5.13",
-    "vue-router": "^4.5.0",
-    "element-plus": "^2.9.1",
     "@element-plus/icons-vue": "^2.3.1",
-    "axios": "^1.7.9",
+    "axios": "^1.7.7",
     "echarts": "^5.5.1",
-    "pinia": "^2.3.0"
+    "element-plus": "^2.8.4",
+    "pinia": "^2.2.2",
+    "vue": "^3.5.8",
+    "vue-router": "^4.4.5"
   },
   "devDependencies": {
-    "@vitejs/plugin-vue": "^5.2.1",
-    "vite": "^6.0.5"
+    "@vitejs/plugin-vue": "^5.1.4",
+    "sass": "^1.79.3",
+    "unplugin-auto-import": "^0.18.3",
+    "unplugin-vue-components": "^0.27.4",
+    "vite": "^5.4.8"
   }
 }
